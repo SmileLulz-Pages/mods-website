@@ -4,8 +4,6 @@ const { join, resolve, sep } = require('node:path');
 const {
   ROOT,
   SITE_URL,
-  START_YEAR,
-  LICENSE_TEXT,
   modList,
   packList,
   abandonedList
@@ -100,49 +98,6 @@ async function buildEntryPages(entries, { label, isPack = false }) {
 }
 
 
-// LEGACY STATIC PAGE FOOTERS
-function updateLegacyFooters() {
-  const currentYear = new Date().getFullYear();
-
-  const yearPart = currentYear > START_YEAR
-    ? `${START_YEAR}-${currentYear}`
-    : `${START_YEAR}`;
-
-  const replacement = `© ${yearPart} SmileLulz. ${LICENSE_TEXT}`;
-
-  const pages = [
-    'index.html',
-    'mods/index.html',
-    'packs/index.html',
-    'mods/abandoned/index.html'
-  ];
-
-  let updated = 0;
-
-  for (const relativePath of pages) {
-    const file = join(ROOT, relativePath);
-
-    if (!existsSync(file)) {
-      continue;
-    }
-
-    const previous = readFileSync(file, 'utf8');
-
-    const next = previous.replace(
-      /©\s*\d{4}(?:[–-]\d{4})?\s+SmileLulz\.\s*[^<]*/,
-      replacement
-    );
-
-    if (previous !== next) {
-      writeFileSync(file, next, 'utf8');
-      updated++;
-    }
-  }
-
-  console.log(`[ok] Legacy footers updated: ${updated}`);
-}
-
-
 // SITEMAP
 function escapeXml(value) {
   return String(value).replace(/[&<>"']/g, character => ({
@@ -210,9 +165,6 @@ async function main() {
 
   console.log('\nBuilding wikis...');
   await buildAllWikis();
-
-  console.log('\nUpdating legacy static footers...');
-  updateLegacyFooters();
 
   console.log('\nGenerating sitemap...');
   generateSitemap();

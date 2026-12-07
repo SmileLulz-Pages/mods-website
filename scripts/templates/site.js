@@ -42,18 +42,25 @@ function toAbsoluteUrl(value) {
   return `${SITE_URL}${url.startsWith('/') ? '' : '/'}${url}`;
 }
 
-function renderSiteHeader() {
-  return `
-<header>
+function renderSiteHeader({
+  navItems = [
+    { label: 'Home', href: '/' },
+    { label: 'Mods', href: '/mods/' },
+    { label: 'Packs', href: '/packs/' }
+  ]
+} = {}) {
+  const navigation = navItems.map(({ label, href }) => `
+      <li><a href="${escapeHtml(href)}">${escapeHtml(label)}</a></li>
+  `).join('');
+
+  return `<header>
   <a href="/" class="logo">
     <img src="/icons/ms-icon-310x310.png" alt="${escapeHtml(SITE_NAME)}">
     <span>${escapeHtml(SITE_NAME)}</span>
   </a>
   <nav>
     <ul class="nav-links">
-      <li><a href="/">Home</a></li>
-      <li><a href="/mods/">Mods</a></li>
-      <li><a href="/packs/">Packs</a></li>
+      ${navigation}
     </ul>
   </nav>
 </header>`;
@@ -69,8 +76,7 @@ function renderSiteFooter({
     ? `${START_YEAR}-${currentYear}`
     : `${START_YEAR}`;
 
-  return `
-<footer>
+  return `<footer>
   <p>Contact: <a href="${escapeHtml(contactUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(contactLabel)}</a></p>
   <p class="copyright">© ${yearText} SmileLulz. ${escapeHtml(LICENSE_TEXT)}</p>
 </footer>`;

@@ -1,71 +1,87 @@
-const { existsSync, readFileSync, writeFileSync } = require('node:fs');
-const { join } = require('node:path');
+const {
+  writeFileSync,
+  mkdirSync
+} = require('node:fs');
 
 const {
-  ROOT,
-  SITE_URL,
-  DEFAULT_OG
-} = require('./config');
+  join,
+  dirname
+} = require('node:path');
 
+const { ROOT } = require('./config');
+
+const {
+  renderHomePage,
+  renderModsPage,
+  renderPacksPage,
+  renderAbandonedModsPage
+} = require('./templates/basic-page');
+
+
+// PAGE DEFINITIONS
 const BASIC_PAGES = [
-  { path: '/',                file: 'index.html' },
-  { path: '/mods/',           file: 'mods/index.html' },
-  { path: '/packs/',          file: 'packs/index.html' },
-  { path: '/mods/abandoned/', file: 'mods/abandoned/index.html' },
+  {
+    path: '/',
+    file: 'index.html',
+    render: renderHomePage
+  },
+  {
+    path: '/mods/',
+    file: 'mods/index.html',
+    render: renderModsPage
+  },
+  {
+    path: '/packs/',
+    file: 'packs/index.html',
+    render: renderPacksPage
+  },
+  {
+    path: '/mods/abandoned/',
+    file: 'mods/abandoned/index.html',
+    render: renderAbandonedModsPage
+  }
 ];
 
 
+// BUILD
 function buildBasics() {
   let count = 0;
-  const ogUrl = `${SITE_URL}${DEFAULT_OG}`;
+
+  console.log('\nBuilding basic pages...');
 
   for (const page of BASIC_PAGES) {
-    const htmlPath = join(ROOT, page.file);
+    const outputPath = join(ROOT, page.file);
 
-    if (!existsSync(htmlPath)) {
-      console.warn(`[skip] no file: ${htmlPath}`);
-      continue;
-    }
+    mkdirSync(dirname(outputPath), { recursive: true });
 
-    let content = readFileSync(htmlPath, 'utf8');
-    const before = content;
+    const html = page.render();
 
-    // Canonical
-    content = content.replace(
-      /(<link rel="canonical" href=")[^"]*(")/,
-      `$1${SITE_URL}${page.path}$2`
-    );
+    writeFileSync(outputPath, html, 'utf8');
 
-    // OG image
-    content = content.replace(
-      /(<meta property="og:image" content=")[^"]*(")/,
-      `$1${ogUrl}$2`
-    );
+    console.log(`[ok] ${page.path}`);
 
-    // Twitter image
-    content = content.replace(
-      /(<meta name="twitter:image" content=")[^"]*(")/,
-      `$1${ogUrl}$2`
-    );
-
-    if (content !== before) {
-      writeFileSync(htmlPath, content);
-      count++;
-      console.log(`[ok]  basics: ${page.path}`);
-    }
+    count++;
   }
+
+  console.log(`[done] ${count} basic page(s)`);
 
   return count;
 }
 
 
-module.exports = { buildBasics };
+module.exports = {
+  buildBasics
+};
 
 
-// Standalone mode
+// STANDALONE MODE
 if (require.main === module) {
-  console.log('Building basic pages...');
-  const n = buildBasics();
-  console.log(`\nUpdated ${n} file(s).`);
-  console.log('\nDone.');
+  try {
+    const count = buildBasics();
+    console.log(`\nGenerated ${count} page(s).`);
+  } catch (error) {
+    console.error('\nBasic page generation failed:');
+    console.error(error);
+    process.exitCode = 1;
+  }
 }
