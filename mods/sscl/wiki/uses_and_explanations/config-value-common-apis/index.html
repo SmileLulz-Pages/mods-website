@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Config Value Common APIs • SSCL Wiki • SmileLulz' Mods</title>
+  <link rel="canonical" href="https://mods.smilelulz.com/mods/sscl/wiki/uses_and_explanations/config-value-common-apis/">
+  <meta name="description" content="Config Value Common APIs - SSCL wiki.">
+  <link rel="apple-touch-icon" sizes="57x57" href="/icons/apple-icon-57x57.png">
+  <link rel="apple-touch-icon" sizes="60x60" href="/icons/apple-icon-60x60.png">
+  <link rel="apple-touch-icon" sizes="72x72" href="/icons/apple-icon-72x72.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="/icons/apple-icon-76x76.png">
+  <link rel="apple-touch-icon" sizes="114x114" href="/icons/apple-icon-114x114.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="/icons/apple-icon-120x120.png">
+  <link rel="apple-touch-icon" sizes="144x144" href="/icons/apple-icon-144x144.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="/icons/apple-icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-icon-180x180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/android-icon-192x192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://mods.smilelulz.com/mods/sscl/wiki/uses_and_explanations/config-value-common-apis/">
+  <meta property="og:title" content="Config Value Common APIs • SSCL Wiki">
+  <meta property="og:description" content="Config Value Common APIs - SSCL wiki.">
+  <meta property="og:image" content="https://mods.smilelulz.com/images/og/default-og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://mods.smilelulz.com/mods/sscl/wiki/uses_and_explanations/config-value-common-apis/">
+  <meta name="twitter:title" content="Config Value Common APIs • SSCL Wiki">
+  <meta name="twitter:description" content="Config Value Common APIs - SSCL wiki.">
+  <meta name="twitter:image" content="https://mods.smilelulz.com/images/og/default-og.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/global.css">
+  <link rel="stylesheet" href="/mods-packs.css">
+  <link rel="stylesheet" href="/wiki.css">
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">
+      <img src="/icons/ms-icon-310x310.png" alt="SmileLulz' Mods">
+      <span>SmileLulz' Mods</span>
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/mods/">Mods</a></li>
+        <li><a href="/packs/">Packs</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wiki-toolbar">
+      <button class="wiki-menu-btn" type="button" aria-label="Open wiki navigation" aria-expanded="false" aria-controls="wiki-sidebar">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <span class="wiki-toolbar-title">SSCL Wiki</span>
+    </div>
+
+    <div class="wiki-overlay" id="wiki-overlay"></div>
+
+    <div class="wiki-layout">
+      <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Wiki navigation">
+        <nav class="wiki-nav"><ul class="wiki-nav-root"><li><a href="/mods/sscl/wiki/">Overview</a></li><li><a href="/mods/sscl/wiki/setting-api/">Setting up the API</a></li><li><a href="/mods/sscl/wiki/example/">Example</a></li><li class="wiki-nav-group">
+        <span class="wiki-nav-group-title">Uses & Explanations</span>
+        <ul><li><a href="/mods/sscl/wiki/uses_and_explanations/creating-a-config/">Creating a Config</a></li><li><a href="/mods/sscl/wiki/uses_and_explanations/config-side/">Config Side</a></li><li><a href="/mods/sscl/wiki/uses_and_explanations/config-setup/">Config Setup</a></li><li><a href="/mods/sscl/wiki/uses_and_explanations/config-category/">Config Category</a></li><li><a href="/mods/sscl/wiki/uses_and_explanations/boolean-value/">Boolean Value</a></li><li><a href="/mods/sscl/wiki/uses_and_explanations/int-value/">Int Value</a></li><li><a href="/mods/sscl/wiki/uses_and_explanations/double-value/">Double Value</a></li><li><a href="/mods/sscl/wiki/uses_and_explanations/string-value/">String Value</a></li><li><a href="/mods/sscl/wiki/uses_and_explanations/enum-value/">Enum Value</a></li><li><a href="/mods/sscl/wiki/uses_and_explanations/list-value/">List Value</a></li><li><a href="/mods/sscl/wiki/uses_and_explanations/config-value-common-apis/" class="active">Config Value Common APIs</a></li><li><a href="/mods/sscl/wiki/uses_and_explanations/comments-and-auto-range-comments/">Comments and Auto Range Comments</a></li><li><a href="/mods/sscl/wiki/uses_and_explanations/mod-menu/">Mod Menu</a></li></ul>
+      </li></ul></nav>
+      </aside>
+
+      <article class="wiki-content mod-desc-container">
+<h1><strong>Config Value Common APIs</strong></h1>
+<p>All SSCL config values extend <code>ConfigValue</code>.</p>
+<p>Because of that, every value shares the same basic API.</p>
+<p>The available value types are:</p>
+<ul>
+<li><code>BooleanValue</code></li>
+<li><code>IntValue</code></li>
+<li><code>DoubleValue</code></li>
+<li><code>StringValue</code></li>
+<li><code>EnumValue</code></li>
+<li><code>ListValue</code></li>
+</ul>
+<h2><code>get()</code></h2>
+<p>Returns the current value.</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#CA9EE6">boolean</span><span style="color:#C6D0F5"> enabled </span><span style="color:#81C8BE">=</span><span style="color:#C6D0F5"> ENABLED</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">get</span><span style="color:#949CBB">();</span></span>
+<span class="line"><span style="color:#CA9EE6">int</span><span style="color:#C6D0F5"> distance </span><span style="color:#81C8BE">=</span><span style="color:#C6D0F5"> DISTANCE</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">get</span><span style="color:#949CBB">();</span></span>
+<span class="line"><span style="color:#CA9EE6">double</span><span style="color:#C6D0F5"> scale </span><span style="color:#81C8BE">=</span><span style="color:#C6D0F5"> SCALE</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">get</span><span style="color:#949CBB">();</span></span>
+<span class="line"><span style="color:#CA9EE6">String</span><span style="color:#C6D0F5"> name </span><span style="color:#81C8BE">=</span><span style="color:#C6D0F5"> NAME</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">get</span><span style="color:#949CBB">();</span></span>
+<span class="line"><span style="color:#CA9EE6">List</span><span style="color:#949CBB">&#x3C;</span><span style="color:#CA9EE6">String</span><span style="color:#949CBB">></span><span style="color:#C6D0F5"> names </span><span style="color:#81C8BE">=</span><span style="color:#C6D0F5"> NAMES</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">get</span><span style="color:#949CBB">();</span></span></code></pre>
+<p>SSCL loads the config automatically when the value is first accessed.</p>
+<p>For <code>ListValue</code>, the returned list should be treated as read-only. Use <code>set()</code> to replace the list.</p>
+<h2><code>set()</code></h2>
+<p>Changes the current value.</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#C6D0F5">ENABLED</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">set</span><span style="color:#949CBB">(</span><span style="color:#E78284">false</span><span style="color:#949CBB">);</span></span>
+<span class="line"><span style="color:#C6D0F5">DISTANCE</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">set</span><span style="color:#949CBB">(</span><span style="color:#EF9F76">16</span><span style="color:#949CBB">);</span></span>
+<span class="line"><span style="color:#C6D0F5">SCALE</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">set</span><span style="color:#949CBB">(</span><span style="color:#EF9F76">1.5</span><span style="color:#949CBB">);</span></span>
+<span class="line"><span style="color:#C6D0F5">NAME</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">set</span><span style="color:#949CBB">(</span><span style="color:#A6D189">"Alex"</span><span style="color:#949CBB">);</span></span>
+<span class="line"><span style="color:#C6D0F5">NAMES</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">set</span><span style="color:#949CBB">(</span><span style="color:#C6D0F5">List</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">of</span><span style="color:#949CBB">(</span><span style="color:#A6D189">"Steve"</span><span style="color:#949CBB">,</span><span style="color:#A6D189"> "Alex"</span><span style="color:#949CBB">));</span></span></code></pre>
+<p>The value is validated before it is changed.</p>
+<p>For numeric values, configured limits are checked.</p>
+<p>For lists, every element must match the list&#39;s declared element type.</p>
+<h2><code>getDefault()</code></h2>
+<p>Returns the default value defined when the value was created.</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#CA9EE6">boolean</span><span style="color:#C6D0F5"> enabled </span><span style="color:#81C8BE">=</span><span style="color:#C6D0F5"> ENABLED</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">getDefault</span><span style="color:#949CBB">();</span></span>
+<span class="line"><span style="color:#CA9EE6">int</span><span style="color:#C6D0F5"> distance </span><span style="color:#81C8BE">=</span><span style="color:#C6D0F5"> DISTANCE</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">getDefault</span><span style="color:#949CBB">();</span></span>
+<span class="line"><span style="color:#CA9EE6">List</span><span style="color:#949CBB">&#x3C;</span><span style="color:#CA9EE6">String</span><span style="color:#949CBB">></span><span style="color:#C6D0F5"> names </span><span style="color:#81C8BE">=</span><span style="color:#C6D0F5"> NAMES</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">getDefault</span><span style="color:#949CBB">();</span></span></code></pre>
+<p>Changing the current value does not change its default.</p>
+<h2><code>resetToDefault()</code></h2>
+<p>Resets the current value back to its default.</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#C6D0F5">DISTANCE</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">resetToDefault</span><span style="color:#949CBB">();</span></span>
+<span class="line"><span style="color:#C6D0F5">NAMES</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">resetToDefault</span><span style="color:#949CBB">();</span></span></code></pre>
+<h2><code>comment()</code></h2>
+<p>Adds a comment to the generated TOML file.</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#C6D0F5">DISTANCE</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">comment</span><span style="color:#949CBB">(</span><span style="color:#A6D189">"Maximum working distance"</span><span style="color:#949CBB">);</span></span></code></pre>
+<p>The comment is written above the value:</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span># Maximum working distance.</span></span>
+<span class="line"><span>distance = 8</span></span></code></pre>
+<h2><code>tooltip()</code></h2>
+<p>Adds a tooltip to the value&#39;s Mod Menu control.</p>
+<p>You can use a normal string:</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#C6D0F5">DISTANCE</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">tooltip</span><span style="color:#949CBB">(</span><span style="color:#A6D189">"Controls how far the mod can reach"</span><span style="color:#949CBB">);</span></span></code></pre>
+<p>Or use <code>Component.translatable()</code> to support Minecraft&#39;s language system:</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#C6D0F5">DISTANCE</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">tooltip</span><span style="color:#949CBB">(</span><span style="color:#C6D0F5">Component</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">translatable</span><span style="color:#949CBB">(</span><span style="color:#A6D189">"mymod.config.distance.tooltip"</span><span style="color:#949CBB">));</span></span></code></pre>
+<p>Make sure to add import <code>Component</code>:</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#CA9EE6">import</span><span style="color:#C6D0F5"> net</span><span style="color:#949CBB">.</span><span style="color:#C6D0F5">minecraft</span><span style="color:#949CBB">.</span><span style="color:#C6D0F5">network</span><span style="color:#949CBB">.</span><span style="color:#C6D0F5">chat</span><span style="color:#949CBB">.</span><span style="color:#C6D0F5">Component</span><span style="color:#949CBB">;</span></span></code></pre>
+<p>For translated tooltips, add the translation key to your mod&#39;s language file, such as <code>assets/mymod/lang/en_us.json</code>:</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#949CBB">{</span></span>
+<span class="line"><span style="color:#949CBB">    "</span><span style="color:#8CAAEE">mymod.config.distance.tooltip</span><span style="color:#949CBB">"</span><span style="color:#949CBB">:</span><span style="color:#A6D189"> "Controls how far the mod can reach"</span></span>
+<span class="line"><span style="color:#949CBB">}</span></span></code></pre>
+<p>SSCL passes the component to Minecraft&#39;s tooltip system, so the displayed text follows the player&#39;s selected language when a translation is available.</p>
+<p>Both forms work with every config value type, including lists.</p>
+<h2><code>onChange()</code></h2>
+<p>Registers a listener that is called when the value actually changes.</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#C6D0F5">CONFIG_VALUE</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">onChange</span><span style="color:#949CBB">((</span><span style="color:#C6D0F5">oldValue</span><span style="color:#949CBB">,</span><span style="color:#C6D0F5"> newValue</span><span style="color:#949CBB">)</span><span style="color:#CA9EE6"> -></span><span style="color:#949CBB"> {</span></span>
+<span class="line"><span style="color:#949CBB;font-style:italic">	// Handle the change</span></span>
+<span class="line"><span style="color:#949CBB">});</span></span></code></pre>
+<p>The listener receives both the previous value and the new value.</p>
+<p>For example:</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#C6D0F5">ExampleModConfig</span><span style="color:#949CBB">.</span><span style="color:#C6D0F5">ENABLED</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">onChange</span><span style="color:#949CBB">((</span><span style="color:#C6D0F5">oldValue</span><span style="color:#949CBB">,</span><span style="color:#C6D0F5"> newValue</span><span style="color:#949CBB">)</span><span style="color:#CA9EE6"> -></span><span style="color:#949CBB"> {</span></span>
+<span class="line"><span style="color:#C6D0F5">	ExampleMod</span><span style="color:#949CBB">.</span><span style="color:#C6D0F5">LOGGER</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">info</span><span style="color:#949CBB">(</span></span>
+<span class="line"><span style="color:#A6D189">			"Enabled changed: {} -> {}"</span><span style="color:#949CBB">,</span></span>
+<span class="line"><span style="color:#C6D0F5">			oldValue</span><span style="color:#949CBB">,</span></span>
+<span class="line"><span style="color:#C6D0F5">			newValue</span></span>
+<span class="line"><span style="color:#949CBB">	);</span></span>
+<span class="line"><span style="color:#949CBB">});</span></span></code></pre>
+<p>The listener is only called when the value changes. Setting the same value again does not trigger it.</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#C6D0F5">ExampleModConfig</span><span style="color:#949CBB">.</span><span style="color:#C6D0F5">ENABLED</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">set</span><span style="color:#949CBB">(</span><span style="color:#E78284">true</span><span style="color:#949CBB">);</span></span></code></pre>
+<p>If the value is already <code>true</code>, this does not trigger the listener.</p>
+<p><code>onChange()</code> also works with <code>ListValue</code>.</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#C6D0F5">ExampleModConfig</span><span style="color:#949CBB">.</span><span style="color:#C6D0F5">NAMES</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">onChange</span><span style="color:#949CBB">((</span><span style="color:#C6D0F5">oldValue</span><span style="color:#949CBB">,</span><span style="color:#C6D0F5"> newValue</span><span style="color:#949CBB">)</span><span style="color:#CA9EE6"> -></span><span style="color:#949CBB"> {</span></span>
+<span class="line"><span style="color:#949CBB;font-style:italic">	// React to the list changing</span></span>
+<span class="line"><span style="color:#949CBB">});</span></span></code></pre>
+<p>For list values, the old and new lists are provided as independent read-only values.</p>
+<h3>Important Behavior</h3>
+<p>The change listeners:</p>
+<ul>
+<li>run when <code>set()</code> changes the value</li>
+<li>also run when <code>resetToDefault()</code> changes the value</li>
+<li>do not run when the value is initially loaded from TOML</li>
+<li>do not watch for changes made directly to the TOML file</li>
+<li>do not perform any networking automatically</li>
+</ul>
+<p>SSCL only reports the change. The mod decides what to do with it.</p>
+<p>For example, a mod can use the listener to refresh its own state:</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#C6D0F5">ExampleModConfig</span><span style="color:#949CBB">.</span><span style="color:#C6D0F5">ENABLED</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">onChange</span><span style="color:#949CBB">((</span><span style="color:#C6D0F5">oldValue</span><span style="color:#949CBB">,</span><span style="color:#C6D0F5"> newValue</span><span style="color:#949CBB">)</span><span style="color:#CA9EE6"> -></span><span style="color:#949CBB"> {</span></span>
+<span class="line"><span style="color:#8CAAEE;font-style:italic">	refreshFeatureState</span><span style="color:#949CBB">(</span><span style="color:#C6D0F5">newValue</span><span style="color:#949CBB">);</span></span>
+<span class="line"><span style="color:#949CBB">});</span></span></code></pre>
+<h2>Numeric APIs</h2>
+<p><code>IntValue</code> and <code>DoubleValue</code> provide additional numeric APIs.</p>
+<h3><code>min()</code></h3>
+<p>Sets the minimum allowed value.</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#C6D0F5">DISTANCE</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">min</span><span style="color:#949CBB">(</span><span style="color:#EF9F76">1</span><span style="color:#949CBB">);</span></span></code></pre>
+<h3><code>max()</code></h3>
+<p>Sets the maximum allowed value.</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#C6D0F5">DISTANCE</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">max</span><span style="color:#949CBB">(</span><span style="color:#EF9F76">32</span><span style="color:#949CBB">);</span></span></code></pre>
+<h3><code>hasRange()</code></h3>
+<p>Returns <code>true</code> when both an explicit minimum and maximum have been configured.</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#CA9EE6">if</span><span style="color:#949CBB"> (</span><span style="color:#C6D0F5">DISTANCE</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">hasRange</span><span style="color:#949CBB">())</span><span style="color:#949CBB"> {</span></span>
+<span class="line"><span style="color:#949CBB;font-style:italic">	// ...</span></span>
+<span class="line"><span style="color:#949CBB">}</span></span></code></pre>
+<p>A value with both bounds is displayed as a slider in Mod Menu.</p>
+<p>A value with only one bound, or no bounds, uses an edit box instead.</p>
+<h3><code>decimals()</code></h3>
+<p><code>DoubleValue</code> supports configurable decimal precision.</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#C6D0F5">SCALE</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">decimals</span><span style="color:#949CBB">(</span><span style="color:#EF9F76">2</span><span style="color:#949CBB">);</span></span></code></pre>
+<p>The value must be between <code>1</code> and <code>3</code>.</p>
+<p>The setting controls how the value is displayed and how precisely its Mod Menu slider moves.</p>
+<p>It does not change the actual stored precision of the double.</p>
+<h2>Range Comments</h2>
+<p>Numeric values automatically add a range comment to the TOML file when a minimum or maximum is configured.</p>
+<p>For example:</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#CA9EE6">DISTANCE</span></span>
+<span class="line"><span style="color:#949CBB">	.</span><span style="color:#8CAAEE;font-style:italic">min</span><span style="color:#949CBB">(</span><span style="color:#EF9F76">1</span><span style="color:#949CBB">)</span></span>
+<span class="line"><span style="color:#949CBB">	.</span><span style="color:#8CAAEE;font-style:italic">max</span><span style="color:#949CBB">(</span><span style="color:#EF9F76">32</span><span style="color:#949CBB">)</span></span></code></pre>
+<p>produces:</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span># Range: 1 - 32</span></span>
+<span class="line"><span>distance = 8</span></span></code></pre>
+<p>A minimum without a maximum produces:</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span># Minimum: 1</span></span>
+<span class="line"><span>distance = 8</span></span></code></pre>
+<p>A maximum without a minimum produces:</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span># Maximum: 32</span></span>
+<span class="line"><span>distance = 8</span></span></code></pre>
+<h3><code>rangeComment()</code></h3>
+<p>Automatic range comments can be disabled for an individual numeric value.</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#C6D0F5">DISTANCE</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">rangeComment</span><span style="color:#949CBB">(</span><span style="color:#E78284">false</span><span style="color:#949CBB">);</span></span></code></pre>
+<p>The numeric validation and slider behavior are unchanged.</p>
+<h2>ListValue</h2>
+<p><code>ListValue</code> uses the same common API.</p>
+<p>For example:</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#CA9EE6">ListValue</span><span style="color:#949CBB">&#x3C;</span><span style="color:#CA9EE6">String</span><span style="color:#949CBB">></span><span style="color:#C6D0F5"> NAMES </span><span style="color:#81C8BE">=</span><span style="color:#CA9EE6"> GENERAL</span></span>
+<span class="line"><span style="color:#949CBB">		.</span><span style="color:#8CAAEE;font-style:italic">stringList</span><span style="color:#949CBB">(</span><span style="color:#A6D189">"names"</span><span style="color:#949CBB">,</span><span style="color:#C6D0F5"> List</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">of</span><span style="color:#949CBB">(</span><span style="color:#A6D189">"Steve"</span><span style="color:#949CBB">,</span><span style="color:#A6D189"> "Alex"</span><span style="color:#949CBB">))</span></span>
+<span class="line"><span style="color:#949CBB">		.</span><span style="color:#8CAAEE;font-style:italic">comment</span><span style="color:#949CBB">(</span><span style="color:#A6D189">"Names used by the mod."</span><span style="color:#949CBB">)</span></span>
+<span class="line"><span style="color:#949CBB">		.</span><span style="color:#8CAAEE;font-style:italic">tooltip</span><span style="color:#949CBB">(</span><span style="color:#A6D189">"Names available to the feature."</span><span style="color:#949CBB">);</span></span></code></pre>
+<p>The list can then be read or replaced with:</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#CA9EE6">List</span><span style="color:#949CBB">&#x3C;</span><span style="color:#CA9EE6">String</span><span style="color:#949CBB">></span><span style="color:#C6D0F5"> names </span><span style="color:#81C8BE">=</span><span style="color:#C6D0F5"> NAMES</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">get</span><span style="color:#949CBB">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C6D0F5">NAMES</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">set</span><span style="color:#949CBB">(</span><span style="color:#C6D0F5">List</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">of</span><span style="color:#949CBB">(</span><span style="color:#A6D189">"Steve"</span><span style="color:#949CBB">,</span><span style="color:#A6D189"> "Alex"</span><span style="color:#949CBB">,</span><span style="color:#A6D189"> "Herobrine"</span><span style="color:#949CBB">));</span></span></code></pre>
+<p><code>ListValue</code> also provides:</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#C6D0F5">NAMES</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">getDefault</span><span style="color:#949CBB">();</span></span>
+<span class="line"><span style="color:#C6D0F5">NAMES</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">resetToDefault</span><span style="color:#949CBB">();</span></span>
+<span class="line"><span style="color:#C6D0F5">NAMES</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">elementType</span><span style="color:#949CBB">();</span></span></code></pre>
+<p>List values do not support numeric range APIs such as <code>min()</code>, <code>max()</code>, <code>decimals()</code>, or <code>rangeComment()</code>.</p>
+<h2>Fluent API</h2>
+<p>SSCL methods return the value they belong to where appropriate, so configuration definitions can be chained.</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#CA9EE6">public</span><span style="color:#CA9EE6"> static</span><span style="color:#CA9EE6"> final</span><span style="color:#CA9EE6"> IntValue</span><span style="color:#C6D0F5"> DISTANCE </span><span style="color:#81C8BE">=</span><span style="color:#CA9EE6"> GENERAL</span></span>
+<span class="line"><span style="color:#949CBB">		.</span><span style="color:#8CAAEE;font-style:italic">intValue</span><span style="color:#949CBB">(</span><span style="color:#A6D189">"distance"</span><span style="color:#949CBB">,</span><span style="color:#EF9F76"> 8</span><span style="color:#949CBB">)</span></span>
+<span class="line"><span style="color:#949CBB">		.</span><span style="color:#8CAAEE;font-style:italic">min</span><span style="color:#949CBB">(</span><span style="color:#EF9F76">1</span><span style="color:#949CBB">)</span></span>
+<span class="line"><span style="color:#949CBB">		.</span><span style="color:#8CAAEE;font-style:italic">max</span><span style="color:#949CBB">(</span><span style="color:#EF9F76">32</span><span style="color:#949CBB">)</span></span>
+<span class="line"><span style="color:#949CBB">		.</span><span style="color:#8CAAEE;font-style:italic">comment</span><span style="color:#949CBB">(</span><span style="color:#A6D189">"Maximum working distance."</span><span style="color:#949CBB">)</span></span>
+<span class="line"><span style="color:#949CBB">		.</span><span style="color:#8CAAEE;font-style:italic">tooltip</span><span style="color:#949CBB">(</span><span style="color:#A6D189">"Controls how far the mod can reach."</span><span style="color:#949CBB">);</span></span></code></pre>
+<p>The same style works for list values:</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#CA9EE6">public</span><span style="color:#CA9EE6"> static</span><span style="color:#CA9EE6"> final</span><span style="color:#CA9EE6"> ListValue</span><span style="color:#949CBB">&#x3C;</span><span style="color:#CA9EE6">String</span><span style="color:#949CBB">></span><span style="color:#C6D0F5"> NAMES </span><span style="color:#81C8BE">=</span><span style="color:#CA9EE6"> GENERAL</span></span>
+<span class="line"><span style="color:#949CBB">		.</span><span style="color:#8CAAEE;font-style:italic">stringList</span><span style="color:#949CBB">(</span><span style="color:#A6D189">"names"</span><span style="color:#949CBB">,</span><span style="color:#C6D0F5"> List</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">of</span><span style="color:#949CBB">(</span><span style="color:#A6D189">"Steve"</span><span style="color:#949CBB">,</span><span style="color:#A6D189"> "Alex"</span><span style="color:#949CBB">))</span></span>
+<span class="line"><span style="color:#949CBB">		.</span><span style="color:#8CAAEE;font-style:italic">comment</span><span style="color:#949CBB">(</span><span style="color:#A6D189">"Names used by the mod."</span><span style="color:#949CBB">)</span></span>
+<span class="line"><span style="color:#949CBB">		.</span><span style="color:#8CAAEE;font-style:italic">tooltip</span><span style="color:#949CBB">(</span><span style="color:#A6D189">"Names available to the feature."</span><span style="color:#949CBB">);</span></span></code></pre>
+<p>A change listener can also be added as part of the fluent API:</p>
+<pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#CA9EE6">public</span><span style="color:#CA9EE6"> static</span><span style="color:#CA9EE6"> final</span><span style="color:#CA9EE6"> BooleanValue</span><span style="color:#C6D0F5"> ENABLED </span><span style="color:#81C8BE">=</span><span style="color:#CA9EE6"> GENERAL</span></span>
+<span class="line"><span style="color:#949CBB">		.</span><span style="color:#8CAAEE;font-style:italic">bool</span><span style="color:#949CBB">(</span><span style="color:#A6D189">"enabled"</span><span style="color:#949CBB">,</span><span style="color:#E78284"> true</span><span style="color:#949CBB">)</span></span>
+<span class="line"><span style="color:#949CBB">		.</span><span style="color:#8CAAEE;font-style:italic">comment</span><span style="color:#949CBB">(</span><span style="color:#A6D189">"Whether the mod is enabled."</span><span style="color:#949CBB">)</span></span>
+<span class="line"><span style="color:#949CBB">		.</span><span style="color:#8CAAEE;font-style:italic">tooltip</span><span style="color:#949CBB">(</span><span style="color:#A6D189">"Turns the mod on or off."</span><span style="color:#949CBB">)</span></span>
+<span class="line"><span style="color:#949CBB">		.</span><span style="color:#8CAAEE;font-style:italic">onChange</span><span style="color:#949CBB">((</span><span style="color:#C6D0F5">oldValue</span><span style="color:#949CBB">,</span><span style="color:#C6D0F5"> newValue</span><span style="color:#949CBB">)</span><span style="color:#CA9EE6"> -></span><span style="color:#949CBB"> {</span></span>
+<span class="line"><span style="color:#C6D0F5">			LOGGER</span><span style="color:#949CBB">.</span><span style="color:#8CAAEE;font-style:italic">info</span><span style="color:#949CBB">(</span></span>
+<span class="line"><span style="color:#A6D189">					"Enabled changed: {} -> {}"</span><span style="color:#949CBB">,</span></span>
+<span class="line"><span style="color:#C6D0F5">					oldValue</span><span style="color:#949CBB">,</span></span>
+<span class="line"><span style="color:#C6D0F5">					newValue</span></span>
+<span class="line"><span style="color:#949CBB">			);</span></span>
+<span class="line"><span style="color:#949CBB">		});</span></span></code></pre>
+<p>The listener receives the old and new values whenever the setting actually changes.</p>
+
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <p>Contact: <a href="https://discord.gg/mtkBdGGRjU" target="_blank" rel="noopener noreferrer">Discord</a></p>
+    <p class="copyright">© 2025-2026 SmileLulz. Licensed under PolyForm Noncommercial 1.0.0</p>
+  </footer>
+
+  <script src="/wiki.js" defer></script>
+</body>
+</html>
