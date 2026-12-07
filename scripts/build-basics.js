@@ -1,9 +1,11 @@
-const { readFileSync, writeFileSync, existsSync } = require('fs');
-const { join } = require('path');
+const { existsSync, readFileSync, writeFileSync } = require('node:fs');
+const { join } = require('node:path');
 
-const ROOT = __dirname;
-const SITE_URL = 'https://mods.smilelulz.com';
-const DEFAULT_OG = '/images/og/default-og.jpg';
+const {
+  ROOT,
+  SITE_URL,
+  DEFAULT_OG
+} = require('./config');
 
 const BASIC_PAGES = [
   { path: '/',                file: 'index.html' },
@@ -11,6 +13,7 @@ const BASIC_PAGES = [
   { path: '/packs/',          file: 'packs/index.html' },
   { path: '/mods/abandoned/', file: 'mods/abandoned/index.html' },
 ];
+
 
 function buildBasics() {
   let count = 0;

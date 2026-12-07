@@ -1,16 +1,17 @@
-const { readFileSync, writeFileSync, existsSync, mkdirSync } = require('fs');
-const { join } = require('path');
+const { readFileSync, writeFileSync, existsSync, mkdirSync } = require('node:fs');
+const { join } = require('node:path');
 const { marked } = require('marked');
 
-const ROOT = __dirname;
-const SITE_URL = 'https://mods.smilelulz.com';
-const DEFAULT_OG = '/images/og/default-og.jpg';
+const {
+  ROOT,
+  SITE_URL,
+  DEFAULT_OG,
+  modList,
+  packList,
+  abandonedList,
+  ALL_ITEM_LISTS
+} = require('./config');
 
-const modList = require('./mods/mods-list.js');
-const packList = require('./packs/packs-list.js');
-const abandonedList = require('./mods/abandoned/abandoned-mods-list.js');
-
-const ALL_LISTS = [modList, packList, abandonedList];
 
 let highlighter;
 
@@ -213,7 +214,7 @@ async function buildWiki(item) {
 async function buildAllWikis() {
   const items = [];
 
-  for (const list of ALL_LISTS) {
+  for (const list of ALL_ITEM_LISTS) {
     for (const item of list) {
       if (item.wiki) items.push(item);
     }
@@ -232,7 +233,7 @@ async function buildAllWikis() {
 function collectWikiUrls() {
   const urls = [];
 
-  for (const list of ALL_LISTS) {
+  for (const list of ALL_ITEM_LISTS) {
     for (const item of list) {
       if (!item.wiki) continue;
 

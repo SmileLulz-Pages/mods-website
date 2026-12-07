@@ -1,18 +1,19 @@
-const { readFileSync, writeFileSync, existsSync, readdirSync, statSync } = require('fs');
-const { join } = require('path');
+const { readFileSync, writeFileSync, existsSync, readdirSync, statSync } = require('node:fs');
+const { join } = require('node:path');
 const { marked } = require('marked');
+
+const {
+  ROOT,
+  SITE_URL,
+  START_YEAR,
+  LICENSE_TEXT,
+  modList,
+  packList,
+  abandonedList
+} = require('./config');
 
 const { initHighlighter, buildAllWikis, collectWikiUrls } = require('./build-wiki.js');
 const { buildBasics } = require('./build-basics.js');
-
-const ROOT = __dirname;
-const SITE_URL = 'https://mods.smilelulz.com';
-const START_YEAR = 2025;
-const LICENSE_TEXT = 'Licensed under PolyForm Noncommercial 1.0.0';
-
-const modList = require('./mods/mods-list.js');
-const packList = require('./packs/packs-list.js');
-const abandonedList = require('./mods/abandoned/abandoned-mods-list.js');
 
 
 // Find all html files
@@ -456,9 +457,6 @@ ${urls.map(u =>
 (async () => {
   await initHighlighter();
 
-  console.log('Updating footers...');
-  updateFooters();
-
   console.log('\nBuilding basics...');
   buildBasics();
 
@@ -494,6 +492,9 @@ ${urls.map(u =>
 
   console.log('\nBuilding wikis...');
   await buildAllWikis();
+
+  console.log('\nUpdating footers...');
+  updateFooters();
 
   console.log('\nGenerating sitemap...');
   generateSitemap();

@@ -1,11 +1,13 @@
-const { writeFileSync, existsSync, mkdirSync } = require('fs');
-const { join } = require('path');
+const { writeFileSync, existsSync, mkdirSync } = require('node:fs');
+const { join } = require('node:path');
 
-const ROOT = __dirname;
-const SITE_URL = 'https://mods.smilelulz.com';
-
-const modList = require('./mods/mods-list.js');
-const packList = require('./packs/packs-list.js');
+const {
+  ROOT,
+  SITE_URL,
+  DEFAULT_OG,
+  modList,
+  packList
+} = require('./config');
 
 const slug = process.argv[2];
 
@@ -35,7 +37,7 @@ if (existsSync(outDir)) {
 
 // Absolute URLs for OG / Twitter / JSON-LD
 const canonical = `${SITE_URL}${entry.link}`;
-const ogImage = entry.img_og ? `${SITE_URL}${entry.img_og}` : `${SITE_URL}/images/og/default-og`;
+const ogImage = entry.img_og ? `${SITE_URL}${entry.img_og}` : `${SITE_URL}${DEFAULT_OG}`;
 const schemaImage = `${SITE_URL}${entry.img}`;
 
 const sectionName = isPack ? 'Packs' : 'Mods';
