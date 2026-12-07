@@ -30,7 +30,7 @@ function renderLink(href, label, className) {
 }
 
 
-function renderModPage({ entry, isPack = false }) {
+function renderModPage({ entry, isPack = false, descriptionHtml = '' }) {
   const pageTitle = `${entry.title} • ${SITE_NAME}`;
   const canonical = toAbsoluteUrl(entry.link);
 
@@ -120,16 +120,18 @@ ${renderSiteHeader()}
   </section>
 
   <section class="mod-buttons">
-      ${downloadButtons}
+    ${downloadButtons}
   </section>
 
   <section class="mod-description">
     <div class="mod-desc-wrapper">
       <div class="mod-desc-actions">
-          ${descriptionActions}
+        ${descriptionActions}
       </div>
       <div class="mod-desc-container">
-        <div id="mod-desc"></div>
+        <div id="mod-desc">
+          ${descriptionHtml}
+        </div>
       </div>
     </div>
   </section>

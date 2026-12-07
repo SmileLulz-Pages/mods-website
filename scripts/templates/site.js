@@ -13,8 +13,7 @@ const {
 
 
 function renderFavicons() {
-  return `
-  <link rel="apple-touch-icon" sizes="57x57" href="/icons/apple-icon-57x57.png">
+  return `  <link rel="apple-touch-icon" sizes="57x57" href="/icons/apple-icon-57x57.png">
   <link rel="apple-touch-icon" sizes="60x60" href="/icons/apple-icon-60x60.png">
   <link rel="apple-touch-icon" sizes="72x72" href="/icons/apple-icon-72x72.png">
   <link rel="apple-touch-icon" sizes="76x76" href="/icons/apple-icon-76x76.png">
@@ -130,7 +129,7 @@ ${escapeJsonForHtml(data)}
 
   <!-- Favicons -->
 ${renderFavicons()}
-
+  <!-- Theme -->
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#0a0a0a">
 
@@ -156,7 +155,6 @@ ${imageMetadata}
 
   <!-- Stylesheets -->
 ${stylesheetLinks}
-
 ${jsonLdScripts}
 </head>`;
 }

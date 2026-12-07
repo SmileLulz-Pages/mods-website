@@ -1,6 +1,5 @@
-const { readFileSync, writeFileSync, existsSync, readdirSync, statSync } = require('node:fs');
-const { join } = require('node:path');
-const { marked } = require('marked');
+const { readFileSync, writeFileSync, existsSync, mkdirSync } = require('node:fs');
+const { join, resolve, sep } = require('node:path');
 
 const {
   ROOT,
@@ -12,492 +11,221 @@ const {
   abandonedList
 } = require('./config');
 
-const { initHighlighter, buildAllWikis, collectWikiUrls } = require('./build-wiki.js');
+const {
+  initHighlighter,
+  buildAllWikis,
+  collectWikiUrls
+} = require('./build-wiki.js');
+
 const { buildBasics } = require('./build-basics.js');
 
+const { renderMarkdown } = require('./lib/markdown');
+const { escapeHtml } = require('./lib/html');
+const { renderModPage } = require('./templates/mod-page');
 
-// Find all html files
 
-function findHtmlFiles(dir, out = []) {
-  for (const entry of readdirSync(dir)) {
-    if (entry === 'node_modules' || entry.startsWith('.')) continue;
-    const full = join(dir, entry);
-    const stat = statSync(full);
-    if (stat.isDirectory()) {
-      findHtmlFiles(full, out);
-    } else if (entry.endsWith('.html')) {
-      out.push(full);
-    }
+// PATHS
+function getEntryDirectory(link) {
+  const route = String(link ?? '').trim();
+
+  if (
+    !route.startsWith('/') ||
+    !/^\/(?:mods|packs)\//.test(route) ||
+    route.includes('?') ||
+    route.includes('#')
+  ) {
+    throw new Error(`Invalid mod/pack route: ${route}`);
   }
-  return out;
+
+  const parts = route.split('/').filter(Boolean);
+
+  if (parts.length < 2 || parts.some(part => part === '.' || part === '..')) {
+    throw new Error(`Unsafe mod/pack route: ${route}`);
+  }
+
+  const root = resolve(ROOT);
+  const outputDirectory = resolve(root, ...parts);
+
+  if (!outputDirectory.startsWith(root + sep)) {
+    throw new Error(`Output directory escapes project root: ${route}`);
+  }
+
+  return outputDirectory;
 }
 
 
-// Update copyright line in every HTML footer
+// MOD / PACK PAGE GENERATION
+async function buildEntryPages(entries, { label, isPack = false }) {
+  let count = 0;
 
-function updateFooters() {
+  console.log(`\nBuilding ${label}...`);
+
+  for (const entry of entries) {
+    if (!entry.title || !entry.link) {
+      throw new Error(`Invalid entry: ${JSON.stringify(entry)}`);
+    }
+
+    const outputDirectory = getEntryDirectory(entry.link);
+
+    const readmePath = join(outputDirectory, 'README.md');
+    const htmlPath = join(outputDirectory, 'index.html');
+
+    const markdown = existsSync(readmePath)
+      ? readFileSync(readmePath, 'utf8')
+      : '';
+
+    let descriptionHtml;
+
+    if (markdown.trim()) {
+      descriptionHtml = await renderMarkdown(markdown);
+    } else {
+      console.warn(`[fallback] Missing/empty README: ${entry.link}`);
+
+      descriptionHtml = `<p>${escapeHtml(entry.description || '')}</p>`;
+    }
+
+    const html = renderModPage({ entry, isPack, descriptionHtml });
+
+    mkdirSync(outputDirectory, { recursive: true });
+
+    writeFileSync(htmlPath, html, 'utf8');
+
+    console.log(`[ok] ${entry.link}`);
+    count++;
+  }
+
+  console.log(`[done] ${count} ${label} page(s)`);
+
+  return count;
+}
+
+
+// LEGACY STATIC PAGE FOOTERS
+function updateLegacyFooters() {
   const currentYear = new Date().getFullYear();
-  const yearPart = currentYear > START_YEAR ? `${START_YEAR}-${currentYear}` : `${START_YEAR}`;
+
+  const yearPart = currentYear > START_YEAR
+    ? `${START_YEAR}-${currentYear}`
+    : `${START_YEAR}`;
+
   const replacement = `© ${yearPart} SmileLulz. ${LICENSE_TEXT}`;
 
-  const files = findHtmlFiles(ROOT);
+  const pages = [
+    'index.html',
+    'mods/index.html',
+    'packs/index.html',
+    'mods/abandoned/index.html'
+  ];
+
   let updated = 0;
 
-  for (const file of files) {
-    const page = readFileSync(file, 'utf8');
-    const next = page.replace(
+  for (const relativePath of pages) {
+    const file = join(ROOT, relativePath);
+
+    if (!existsSync(file)) {
+      continue;
+    }
+
+    const previous = readFileSync(file, 'utf8');
+
+    const next = previous.replace(
       /©\s*\d{4}(?:[–-]\d{4})?\s+SmileLulz\.\s*[^<]*/,
       replacement
     );
-    if (next !== page) {
-      writeFileSync(file, next);
+
+    if (previous !== next) {
+      writeFileSync(file, next, 'utf8');
       updated++;
     }
   }
 
-  console.log(`[ok]  footers updated in ${updated} file(s)`);
-}
-
-function findMatchingDivEnd(str, startIdx) {
-  let depth = 0;
-  let i = startIdx;
-  while (i < str.length) {
-    if (str.startsWith('<div', i)) {
-      depth++;
-      i += 4;
-    } else if (str.startsWith('</div>', i)) {
-      depth--;
-      if (depth === 0) return i + 6;
-      i += 6;
-    } else {
-      i++;
-    }
-  }
-  return -1;
+  console.log(`[ok] Legacy footers updated: ${updated}`);
 }
 
 
-// Pre-render READMEs (with description fallback)
-
-async function prerender(item, baseDir) {
-  const slug = item.link.replace(/^\/(?:mods|packs)\//, '').replace(/\/$/, '');
-  const readmePath = join(ROOT, baseDir, slug, 'README.md');
-  const htmlPath = join(ROOT, baseDir, slug, 'index.html');
-
-  if (!existsSync(htmlPath)) {
-    console.warn(`[skip] no index.html: ${htmlPath}`);
-    return;
-  }
-
-  const md = existsSync(readmePath) ? readFileSync(readmePath, 'utf8').trim() : '';
-
-  let rendered;
-  if (md) {
-    rendered = await marked.parse(md);
-    rendered = rendered.replace(/<table>/g, '<div class="table-scroll"><table>').replace(/<\/table>/g, '</table></div>');
-  } else {
-    console.warn(`[fallback] empty/missing README, using description: ${baseDir}/${slug}`);
-    rendered = `<p>${item.description}</p>`;
-  }
-
-  let page = readFileSync(htmlPath, 'utf8');
-
-  const startTag = '<div id="mod-desc">';
-  const startIdx = page.indexOf(startTag);
-  if (startIdx === -1) {
-    console.warn(`[skip] no #mod-desc: ${htmlPath}`);
-    return;
-  }
-  const endIdx = findMatchingDivEnd(page, startIdx);
-  if (endIdx === -1) {
-    console.warn(`[skip] unmatched #mod-desc: ${htmlPath}`);
-    return;
-  }
-
-  page =
-    page.slice(0, startIdx) +
-    startTag + '\n' + rendered + '\n</div>' +
-    page.slice(endIdx);
-
-  page = page.replace(
-    /<script src="https:\/\/cdn\.jsdelivr\.net\/npm\/marked\/marked\.min\.js"><\/script>\s*<script>[\s\S]*?fetch\(['"]\.\/README\.md['"]\)[\s\S]*?<\/script>\s*/g,
-    ''
-  );
-
-  writeFileSync(htmlPath, page);
-  console.log(`[ok]  ${baseDir}/${slug}/index.html`);
+// SITEMAP
+function escapeXml(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&apos;'
+  })[character]);
 }
-
-
-// Apply OG images to mod/pack pages
-
-function applyOgImages(list) {
-  let count = 0;
-  const DEFAULT_OG = '/images/og/default-og.jpg';
-
-  for (const item of list) {
-    const parts = item.link.replace(/^\//, '').replace(/\/$/, '').split('/');
-    const htmlPath = join(ROOT, ...parts, 'index.html');
-
-    if (!existsSync(htmlPath)) {
-      console.warn(`[skip] no index.html for og: ${htmlPath}`);
-      continue;
-    }
-
-    const ogPath = item.img_og || DEFAULT_OG;
-    const ogUrl = `${SITE_URL}${ogPath}`;
-    let page = readFileSync(htmlPath, 'utf8');
-    const before = page;
-
-    page = page.replace(
-      /(<meta property="og:image" content=")[^"]*(")/,
-      `$1${ogUrl}$2`
-    );
-    page = page.replace(
-      /(<meta name="twitter:image" content=")[^"]*(")/,
-      `$1${ogUrl}$2`
-    );
-
-    if (page !== before) {
-      writeFileSync(htmlPath, page);
-      count++;
-      console.log(`[ok]  og: ${item.link}`);
-    }
-  }
-
-  return count;
-}
-
-
-// Apply mod/pack icons to pages
-
-function applyIcons(list) {
-  let count = 0;
-
-  for (const item of list) {
-    if (!item.img) continue;
-
-    const parts = item.link.replace(/^\//, '').replace(/\/$/, '').split('/');
-    const htmlPath = join(ROOT, ...parts, 'index.html');
-
-    if (!existsSync(htmlPath)) {
-      console.warn(`[skip] no index.html for icons: ${htmlPath}`);
-      continue;
-    }
-
-    const absUrl = `${SITE_URL}${item.img}`;
-    let page = readFileSync(htmlPath, 'utf8');
-    const before = page;
-
-    page = page.replace(
-      /(<div class="mod-banner">\s*<img src=")[^"]*(")/,
-      `$1${item.img}$2`
-    );
-    page = page.replace(
-      /("image":\s*")[^"]*(")/,
-      `$1${absUrl}$2`
-    );
-
-    if (page !== before) {
-      writeFileSync(htmlPath, page);
-      count++;
-      console.log(`[ok]  icons: ${item.link}`);
-    }
-  }
-
-  return count;
-}
-
-
-// Apply title / description / URLs / buttons from the list to each page
-
-function applyMetadata(list) {
-  let count = 0;
-
-  for (const item of list) {
-    const parts = item.link.replace(/^\//, '').replace(/\/$/, '').split('/');
-    const htmlPath = join(ROOT, ...parts, 'index.html');
-
-    if (!existsSync(htmlPath)) continue;
-
-    const canonical = `${SITE_URL}${item.link}`;
-    const pageTitle = `${item.title} • SmileLulz' Mods`;
-    const desc = item.description;
-
-    let page = readFileSync(htmlPath, 'utf8');
-    const before = page;
-
-    // Head meta
-    page = page.replace(/<title>[^<]*<\/title>/, `<title>${pageTitle}</title>`);
-    page = page.replace(
-      /<link rel="canonical" href="[^"]*">/,
-      `<link rel="canonical" href="${canonical}">`
-    );
-    page = page.replace(
-      /<meta name="description" content="[^"]*">/,
-      `<meta name="description" content="${desc}">`
-    );
-
-    // OG
-    page = page.replace(
-      /<meta property="og:url" content="[^"]*">/,
-      `<meta property="og:url" content="${canonical}">`
-    );
-    page = page.replace(
-      /<meta property="og:title" content="[^"]*">/,
-      `<meta property="og:title" content="${pageTitle}">`
-    );
-    page = page.replace(
-      /<meta property="og:description" content="[^"]*">/,
-      `<meta property="og:description" content="${desc}">`
-    );
-    page = page.replace(
-      /<meta property="og:image:alt" content="[^"]*">/,
-      `<meta property="og:image:alt" content="${item.title}">`
-    );
-
-    // Twitter
-    page = page.replace(
-      /<meta name="twitter:url" content="[^"]*">/,
-      `<meta name="twitter:url" content="${canonical}">`
-    );
-    page = page.replace(
-      /<meta name="twitter:title" content="[^"]*">/,
-      `<meta name="twitter:title" content="${pageTitle}">`
-    );
-    page = page.replace(
-      /<meta name="twitter:description" content="[^"]*">/,
-      `<meta name="twitter:description" content="${desc}">`
-    );
-
-    // Visible content
-    page = page.replace(
-      /(<section class="mod-header">\s*<h1>)[^<]*(<\/h1>)/,
-      `$1${item.title}$2`
-    );
-    page = page.replace(
-      /(<div class="mod-banner">\s*<img [^>]*alt=")[^"]*(")/,
-      `$1${item.title}$2`
-    );
-
-    // JSON-LD
-    page = page.replace(
-      /<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/g,
-      (match, json) => {
-        try {
-          const obj = JSON.parse(json);
-
-          if (obj['@type'] === 'SoftwareApplication') {
-            obj.name = item.title;
-            obj.description = desc;
-            obj.url = canonical;
-          } else if (obj['@type'] === 'BreadcrumbList') {
-            const list = obj.itemListElement;
-            const last = list && list[list.length - 1];
-            if (last) {
-              last.name = item.title;
-              last.item = canonical;
-            }
-          }
-
-          return `<script type="application/ld+json">\n${JSON.stringify(obj, null, 2)}\n  </script>`;
-        } catch {
-          return match;
-        }
-      }
-    );
-
-    // CurseForge button
-    const hasCurseForge = /class="mod-link-btn">CurseForge<\/a>/.test(page);
-    if (item.curseforge) {
-      const isExternal = !item.curseforge.startsWith('/');
-      const attrs = isExternal ? 'target="_blank" rel="noopener noreferrer" ' : '';
-
-      if (hasCurseForge) {
-        page = page.replace(
-          /<a href="[^"]*"[^>]*class="mod-link-btn"[^>]*>CurseForge<\/a>/,
-          `<a href="${item.curseforge}" ${attrs}class="mod-link-btn">CurseForge</a>`
-        );
-      } else {
-        page = page.replace(
-          /(<section class="mod-buttons">)/,
-          `$1\n      <a href="${item.curseforge}" ${attrs}class="mod-link-btn">CurseForge</a>`
-        );
-      }
-    } else if (hasCurseForge) {
-      page = page.replace(
-        /\s*<a href="[^"]*"[^>]*class="mod-link-btn"[^>]*>CurseForge<\/a>/,
-        ''
-      );
-    }
-
-    // Modrinth button
-    const hasModrinth = /class="mod-link-btn">Modrinth<\/a>/.test(page);
-    if (item.modrinth) {
-      const isExternal = !item.modrinth.startsWith('/');
-      const attrs = isExternal ? 'target="_blank" rel="noopener noreferrer" ' : '';
-
-      if (hasModrinth) {
-        page = page.replace(
-          /<a href="[^"]*"[^>]*class="mod-link-btn"[^>]*>Modrinth<\/a>/,
-          `<a href="${item.modrinth}" ${attrs}class="mod-link-btn">Modrinth</a>`
-        );
-      } else {
-        const hasCF = /class="mod-link-btn">CurseForge<\/a>/.test(page);
-        if (hasCF) {
-          page = page.replace(
-            /(<a href="[^"]*"[^>]*class="mod-link-btn"[^>]*>CurseForge<\/a>)/,
-            `$1\n      <a href="${item.modrinth}" ${attrs}class="mod-link-btn">Modrinth</a>`
-          );
-        } else {
-          page = page.replace(
-            /(<section class="mod-buttons">)/,
-            `$1\n      <a href="${item.modrinth}" ${attrs}class="mod-link-btn">Modrinth</a>`
-          );
-        }
-      }
-    } else if (hasModrinth) {
-      page = page.replace(
-        /\s*<a href="[^"]*"[^>]*class="mod-link-btn"[^>]*>Modrinth<\/a>/,
-        ''
-      );
-    }
-
-    // Wiki button
-    const hasWiki = /class="mod-desc-action"[^>]*>Wiki<\/a>/.test(page);
-    if (item.wiki) {
-      if (hasWiki) {
-        page = page.replace(
-          /(<a href=")[^"]*("[^>]*class="mod-desc-action"[^>]*>Wiki<\/a>)/,
-          `$1${item.wiki}$2`
-        );
-      } else {
-        const hasSrc = /class="mod-desc-action"[^>]*>Source<\/a>/.test(page);
-        if (hasSrc) {
-          page = page.replace(
-            /(<a href="[^"]*"[^>]*class="mod-desc-action"[^>]*>Source<\/a>)/,
-            `<a href="${item.wiki}" class="mod-desc-action">Wiki</a>\n          $1`
-          );
-        } else {
-          page = page.replace(
-            /(<button id="donate-btn" class="mod-desc-action"[^>]*>Support Me<\/button>)/,
-            `<a href="${item.wiki}" class="mod-desc-action">Wiki</a>\n          $1`
-          );
-        }
-      }
-    } else if (hasWiki) {
-      page = page.replace(
-        /\s*<a href="[^"]*"[^>]*class="mod-desc-action"[^>]*>Wiki<\/a>/,
-        ''
-      );
-    }
-
-    // Source button
-    const hasSource = /class="mod-desc-action"[^>]*>Source<\/a>/.test(page);
-    if (item.source) {
-      if (hasSource) {
-        page = page.replace(
-          /(<a href=")[^"]*("[^>]*class="mod-desc-action"[^>]*>Source<\/a>)/,
-          `$1${item.source}$2`
-        );
-      } else {
-        page = page.replace(
-          /(<button id="donate-btn" class="mod-desc-action"[^>]*>Support Me<\/button>)/,
-          `<a href="${item.source}" target="_blank" rel="noopener noreferrer" class="mod-desc-action">Source</a>\n          $1`
-        );
-      }
-    } else if (hasSource) {
-      page = page.replace(
-        /\s*<a href="[^"]*"[^>]*class="mod-desc-action"[^>]*>Source<\/a>/,
-        ''
-      );
-    }
-
-    if (page !== before) {
-      writeFileSync(htmlPath, page);
-      count++;
-      console.log(`[ok]  meta: ${item.link}`);
-    }
-  }
-
-  return count;
-}
-
-
-// Generate sitemap
 
 function generateSitemap() {
   const urls = [
-    { loc: '/',        priority: '1.0' },
-    { loc: '/mods/',   priority: '0.8' },
-    { loc: '/packs/',  priority: '0.8' },
-    ...modList.map(m  => ({ loc: m.link,  priority: '0.7' })),
-    ...packList.map(p => ({ loc: p.link, priority: '0.7' })),
-    ...abandonedList.map(m => ({ loc: m.link, priority: '0.5' })),
-    ...collectWikiUrls(),
+    { loc: '/', priority: '1.0' },
+    { loc: '/mods/', priority: '0.8' },
+    { loc: '/packs/', priority: '0.8' },
+
+    ...modList.map(item => ({
+      loc: item.link,
+      priority: '0.7'
+    })),
+
+    ...packList.map(item => ({
+      loc: item.link,
+      priority: '0.7'
+    })),
+
+    ...abandonedList.map(item => ({
+      loc: item.link,
+      priority: '0.5'
+    })),
+
+    ...collectWikiUrls()
   ];
+
+  const uniqueUrls = [...new Map(urls.map(item => [item.loc, item])).values()];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u =>
-`  <url>
-    <loc>${SITE_URL}${u.loc}</loc>
-    <priority>${u.priority}</priority>
+${uniqueUrls.map(item => `  <url>
+    <loc>${escapeXml(SITE_URL + item.loc)}</loc>
+    <priority>${item.priority}</priority>
   </url>`).join('\n')}
 </urlset>
 `;
 
-  writeFileSync(join(ROOT, 'sitemap.xml'), xml);
-  console.log(`[ok]  sitemap.xml (${urls.length} URLs)`);
+  writeFileSync(join(ROOT, 'sitemap.xml'), xml, 'utf8');
+
+  console.log(`[ok] sitemap.xml (${uniqueUrls.length} URLs)`);
 }
 
 
-// Run
+// MAIN BUILD
+async function main() {
+  console.log('Initializing build system...');
 
-(async () => {
   await initHighlighter();
 
-  console.log('\nBuilding basics...');
+  console.log('\nBuilding basic pages...');
   buildBasics();
 
-  console.log('\nPre-rendering mod READMEs...');
-  for (const mod of modList) {
-    await prerender(mod, 'mods');
-  }
-
-  console.log('\nPre-rendering pack READMEs...');
-  for (const pack of packList) {
-    await prerender(pack, 'packs');
-  }
-
-  console.log('\nPre-rendering abandoned mod READMEs...');
-  for (const mod of abandonedList) {
-    await prerender(mod, 'mods');
-  }
-
-  console.log('\nApplying metadata...');
-  applyMetadata(modList);
-  applyMetadata(packList);
-  applyMetadata(abandonedList);
-
-  console.log('\nApplying OG images...');
-  applyOgImages(modList);
-  applyOgImages(packList);
-  applyOgImages(abandonedList);
-
-  console.log('\nApplying mod/pack icons...');
-  applyIcons(modList);
-  applyIcons(packList);
-  applyIcons(abandonedList);
+  await buildEntryPages(modList, { label: 'Mods', isPack: false });
+  await buildEntryPages(packList, { label: 'Resource packs', isPack: true });
+  await buildEntryPages(abandonedList, { label: 'Abandoned mods', isPack: false });
 
   console.log('\nBuilding wikis...');
   await buildAllWikis();
 
-  console.log('\nUpdating footers...');
-  updateFooters();
+  console.log('\nUpdating legacy static footers...');
+  updateLegacyFooters();
 
   console.log('\nGenerating sitemap...');
   generateSitemap();
 
-  console.log('\nDone.');
-})();
+  console.log('\n================================');
+  console.log('Website build completed.');
+  console.log('================================');
+}
+
+
+main().catch(error => {
+  console.error('\nBuild failed:');
+  console.error(error);
+
+  process.exitCode = 1;
+});
