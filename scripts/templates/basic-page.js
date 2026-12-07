@@ -69,8 +69,8 @@ function createBasicHead({ title, description, canonical, stylesheets, jsonLd })
 // SHARED FOOTER
 function renderBasicFooter() {
   return renderSiteFooter({
-    contactLabel: 'Discord',
-    contactUrl: 'https://discord.gg/mtkBdGGRjU'
+    contactLabel: 'Fluxer',
+    contactUrl: 'https://fluxer.gg/sbucB7eP'
   });
 }
 
