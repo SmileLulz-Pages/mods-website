@@ -254,7 +254,7 @@ async function main() {
     wikiUrls: collectWikiUrls()
   });
 
-  console.log('\nWebsite build completed.');
+  console.log('\nWebsite build completed');
 }
 
 main().catch(error => {

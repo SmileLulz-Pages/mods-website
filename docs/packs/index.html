@@ -113,6 +113,35 @@
     
   </section>
 
+   <div class="catalog-search">
+    <label
+      class="catalog-search-label"
+      for="catalog-search"
+    >
+      Search packs
+    </label>
+
+    <input
+      type="search"
+      id="catalog-search"
+      class="catalog-search-input"
+      placeholder="Search packs by name or summary..."
+      autocomplete="off"
+      autocapitalize="none"
+      spellcheck="false"
+      aria-controls="mods-container"
+      aria-describedby="catalog-search-status"
+    >
+
+    <p
+      id="catalog-search-status"
+      class="catalog-search-status"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></p>
+  </div>
+
   <section id="mods-container"></section>
 </main>
 

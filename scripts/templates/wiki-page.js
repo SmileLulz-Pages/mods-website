@@ -58,10 +58,7 @@ ${renderSiteHeader()}
   <div class="wiki-overlay" id="wiki-overlay"></div>
 
   <div class="wiki-layout">
-    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Wiki navigation">
-      <nav class="wiki-nav">${sidebarHtml}</nav>
-    </aside>
-
+    <aside class="wiki-sidebar" id="wiki-sidebar" aria-label="Wiki navigation"><nav class="wiki-nav">${sidebarHtml}</nav></aside>
     <article class="wiki-content mod-desc-container">
 ${content}
     </article>

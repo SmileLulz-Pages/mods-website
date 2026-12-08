@@ -659,7 +659,7 @@ function validateBuild({ wikiUrls = [] } = {}) {
     throw new Error(`Validation failed with ${report.errors.length} error(s).`);
   }
 
-  console.log('\n[success] Website validation passed.');
+  console.log('\n[success] Website validation passed');
 
   return report;
 }

@@ -77,13 +77,15 @@ function renderBasicFooter() {
 
 
 // SHARED LISTING PAGE
+
 function renderListingPage({
   title,
   description,
   canonical,
   breadcrumbs,
   scripts,
-  additionalContent = ''
+  additionalContent = '',
+  search = null
 }) {
   const head = createBasicHead({
     title,
@@ -103,6 +105,37 @@ function renderListingPage({
     ]
   });
 
+
+  const searchHtml = search ? ` <div class="catalog-search">
+    <label
+      class="catalog-search-label"
+      for="catalog-search"
+    >
+      ${escapeHtml(search.label)}
+    </label>
+
+    <input
+      type="search"
+      id="catalog-search"
+      class="catalog-search-input"
+      placeholder="${escapeHtml(search.placeholder)}"
+      autocomplete="off"
+      autocapitalize="none"
+      spellcheck="false"
+      aria-controls="mods-container"
+      aria-describedby="catalog-search-status"
+    >
+
+    <p
+      id="catalog-search-status"
+      class="catalog-search-status"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></p>
+  </div>` : '';
+
+
   const bodyHtml = `
 ${renderSiteHeader()}
 
@@ -112,10 +145,13 @@ ${renderSiteHeader()}
     ${additionalContent}
   </section>
 
+  ${searchHtml}
+
   <section id="mods-container"></section>
 </main>
 
 ${renderBasicFooter()}`;
+
 
   return renderSitePage({
     head,
@@ -167,9 +203,10 @@ ${renderSiteHeader({
   <h1>Welcome to ${escapeHtml(SITE_NAME)}</h1>
   <p>Explore my latest Minecraft Mods, ResourcePacks and DataPacks.</p>
 
-  <button id="donate-btn" class="donate-btn" type="button">
-    ❤ Donate ❤
-  </button>
+  <div class="hero-actions">
+    <a href="${escapeHtml(EXTERNAL_LINKS.fluxer)}" target="_blank" rel="noopener noreferrer" class="hero-action-btn">Join Fluxer</a>
+    <button id="donate-btn" type="button">Donate</button>
+  </div>
 </section>
 
 <section class="modding-pages">
@@ -235,6 +272,11 @@ function renderModsPage() {
     description: 'Browse all Minecraft Mods created by SmileLulz.',
     canonical: '/mods/',
 
+    search: {
+      label: 'Search mods',
+      placeholder: 'Search mods by name or summary...'
+    },
+
     breadcrumbs: [
       { name: 'Home', url: '/' },
       { name: 'Mods', url: '/mods/' }
@@ -260,10 +302,13 @@ function renderModsPage() {
 function renderPacksPage() {
   return renderListingPage({
     title: 'Packs',
-    description:
-      'Browse all Minecraft ResourcePacks and DataPacks created by SmileLulz.',
-
+    description: 'Browse all Minecraft ResourcePacks and DataPacks created by SmileLulz.',
     canonical: '/packs/',
+
+    search: {
+      label: 'Search packs',
+      placeholder: 'Search packs by name or summary...'
+    },
 
     breadcrumbs: [
       { name: 'Home', url: '/' },

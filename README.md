@@ -2,7 +2,7 @@
 
 This is the official website repository for listing all the Minecraft mods and packs I create.
 
-↗ Visit Site: <span><a href="https://mods.smilelulz.com/" target="_blank" rel="noopener noreferrer" class="modding-btn">mods.smilelulz.com</a></span>
+↗ Visit Site: [mods.smilelulz.com](https://mods.smilelulz.com/)
 
 ---
 
@@ -15,11 +15,16 @@ npm install
 npm install marked-shiki shiki
 ```
 
+**Create new mod/pack:**
+
+```bash
+npm run new <new-mod-or-pack-slug>
+```
+
 **Build:**
 
 ```bash
 npm run build
-npm run new <new-mod-or-pack-slug>
 ```
 
 ---
