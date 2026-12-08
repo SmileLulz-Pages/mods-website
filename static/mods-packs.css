@@ -1,0 +1,423 @@
+@layer components {
+    
+    /* -- Page header -- */
+    .mod-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .mod-header h1 {
+        font-size: 2.2rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+    }
+
+    /* -- Detail banner -- */
+    .mod-banner {
+        width: 200px;
+        height: 200px;
+        margin: 0 auto;
+        border: 5px solid var(--border);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: var(--bg-tertiary);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .mod-banner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.25s ease;
+    }
+
+    .mod-banner:hover img {
+        transform: scale(1.1);
+    }
+
+    /* -- Detail buttons (CurseForge / Modrinth row) -- */
+    .mod-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 60px;
+        flex-wrap: wrap;
+        margin: 50px 0;
+    }
+
+    .mod-link-btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 220px;
+        height: 60px;
+        font-size: 1.1rem;
+        font-family: var(--font-mono);
+        color: var(--text-primary);
+        border: 5px solid var(--border);
+        border-radius: 8px;
+        background: var(--bg-secondary);
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        letter-spacing: 1px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .mod-link-btn:hover {
+        border-color: var(--accent);
+        transform: translateY(-3px);
+        color: var(--text-primary);
+    }
+
+    /* -- Markdown description container -- */
+    .mod-description {
+        text-align: center;
+        font-size: 1.1rem;
+    }
+
+    .mod-description h1,
+    .mod-description h2,
+    .mod-description h3 {
+        color: var(--text-primary);
+        letter-spacing: 1px;
+    }
+
+    .mod-description p {
+        color: var(--text-secondary);
+        font-weight: normal;
+    }
+
+    .mod-description a {
+        color: var(--url-accent);
+    }
+
+    .mod-description a:hover {
+        color: var(--url-accent-hover);
+    }
+
+    /* -- Description wrapper (action row + desc container) -- */
+    .mod-desc-wrapper {
+        display: block;
+        width: 900px;
+        max-width: 90vw;
+        margin: 0 auto 30px;
+        text-align: left;
+    }
+
+    .mod-desc-actions {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 8px;
+    }
+
+    .mod-desc-action {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 46px;
+        padding: 0 18px;
+        font-family: var(--font-mono);
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        color: var(--text-primary);
+        text-decoration: none;
+        border: 4px solid var(--border);
+        border-radius: 8px;
+        background: var(--bg-secondary);
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.25);
+        cursor: pointer;
+        transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .mod-desc-action:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+        color: var(--text-primary);
+    }
+
+    .mod-description .mod-desc-action {
+        color: var(--text-primary);
+    }
+
+    .mod-description .mod-desc-action:hover {
+        color: var(--text-primary);
+    }
+
+    .mod-desc-container {
+        display: block;
+        width: 100%;
+        padding: 20px;
+        border: 5px solid var(--border);
+        border-radius: 8px;
+        background-color: var(--bg-tertiary);
+        color: var(--text-secondary);
+    }
+
+    .mod-desc-container img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 10px auto;
+        border-radius: 4px;
+    }
+
+    .mod-desc-container a {
+        color: var(--url-accent);
+    }
+
+    .mod-desc-container a:hover {
+        color: var(--url-accent-hover);
+        text-decoration: underline;
+    }
+
+    .mod-desc-container strong,
+    .mod-desc-container b {
+        color: var(--accent);
+    }
+
+    .mod-desc-container pre {
+        background-color: var(--bg-secondary);
+        color: var(--text-primary);
+        padding: 12px 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+        font-family: var(--font-mono);
+        font-size: 0.9rem;
+        margin: 12px 0;
+        border: 2px solid var(--border);
+        tab-size: 4;
+        -moz-tab-size: 4;
+    }
+
+    .mod-desc-container pre.shiki {
+        background-color: var(--bg-secondary) !important;
+    }
+
+    .mod-desc-container :not(pre) > code {
+        background-color: var(--bg-secondary);
+        color: var(--terminal-green);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: var(--font-mono);
+        font-size: 0.9em;
+        border: 1px solid var(--border);
+    }
+
+    .mod-desc-container > *:first-child,
+    #mod-desc > *:first-child {
+        margin-top: 0;
+    }
+
+    .mod-desc-container > *:last-child,
+    #mod-desc > *:last-child {
+        margin-bottom: 0;
+    }
+
+    .mod-desc-container p,
+    .mod-desc-container ul,
+    .mod-desc-container ol,
+    .mod-desc-container blockquote,
+    .mod-desc-container pre {
+        margin: 1em 0;
+    }
+
+    .mod-desc-container h1,
+    .mod-desc-container h2,
+    .mod-desc-container h3,
+    .mod-desc-container h4,
+    .mod-desc-container h5,
+    .mod-desc-container h6 {
+        margin: 1.5em 0 0.5em;
+        line-height: 1.3;
+    }
+
+    .mod-desc-container ul,
+    .mod-desc-container ol {
+        padding-left: 1.5em;
+    }
+
+    .mod-desc-container li {
+        margin: 0.25em 0;
+    }
+
+    .mod-desc-container li > ul,
+    .mod-desc-container li > ol {
+        margin: 0.25em 0;
+    }
+
+    .mod-desc-container hr {
+        border: none;
+        border-top: 2px solid var(--border);
+        margin: 1.5em 0;
+    }
+
+    .mod-desc-container blockquote {
+        border-left: 4px solid var(--border);
+        padding-left: 1em;
+        color: var(--text-secondary);
+    }
+
+    .mod-desc-container table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1em 0;
+        font-size: 0.95rem;
+    }
+
+    .mod-desc-container th,
+    .mod-desc-container td {
+        /* padding: 0.2rem 0.8rem; */
+        padding: 0rem 0.5rem;
+        text-align: left;
+        /* border: 3px solid var(--border); */
+    }
+
+    .mod-desc-container th {
+        /* background: var(--bg-secondary); */
+        color: var(--text-secondary);
+        font-weight: 600;
+        text-align: center;
+    }
+
+    .mod-desc-container td {
+        color: var(--text-secondary);
+    }
+
+    .mod-desc-container .table-scroll {
+        overflow-x: auto;
+        margin: 1em 0;
+    }
+
+    .mod-desc-container .table-scroll table {
+        margin: 0;
+    }
+
+    /* -- Video wrapper -- */
+    .video-wrapper {
+        position: relative;
+        width: 720px;
+        max-width: 100%;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        background: var(--bg-secondary);
+        margin: 20px auto;
+        border: 5px solid var(--border);
+        border-radius: 8px;
+    }
+
+    .video-wrapper iframe,
+    .video-wrapper object,
+    .video-wrapper embed {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    @media (max-width: 768px) {
+        .mod-header h1 {
+        font-size: 1.8rem;
+        }
+
+        .mod-banner {
+        width: 150px;
+        height: 150px;
+        }
+
+        .mod-buttons {
+        gap: 30px;
+        }
+
+        .mod-link-btn {
+        max-width: 200px;
+        height: 60px;
+        font-size: 1rem;
+        }
+
+        .mod-desc-wrapper {
+        max-width: 95vw;
+        }
+
+        .mod-desc-actions {
+        gap: 8px;
+        margin-bottom: 6px;
+        }
+
+        .mod-desc-action {
+        height: 42px;
+        font-size: 0.9rem;
+        padding: 0 14px;
+        }
+
+        .mod-desc-container {
+        padding: 18px;
+        }
+
+        .mod-desc-container table {
+            font-size: 0.85rem;
+        }
+
+        .mod-desc-container th,
+        .mod-desc-container td {
+            padding: 0.45rem 0.6rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .mod-header h1 {
+        font-size: 1.6rem;
+        }
+
+        .mod-banner {
+        width: 140px;
+        height: 140px;
+        }
+
+        .mod-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        }
+
+        .mod-link-btn {
+        width: 220px;
+        height: 55px;
+        }
+
+        .mod-desc-wrapper {
+        max-width: 96vw;
+        }
+
+        .mod-desc-actions {
+        gap: 6px;
+        margin-bottom: 6px;
+        }
+
+        .mod-desc-action {
+        height: 40px;
+        font-size: 0.85rem;
+        padding: 0 10px;
+        letter-spacing: 0.5px;
+        }
+
+        .mod-desc-container {
+        padding: 16px;
+        }
+
+        .mod-desc-container table {
+            font-size: 0.8rem;
+        }
+
+        .mod-desc-container th,
+        .mod-desc-container td {
+            padding: 0.4rem 0.5rem;
+        }
+    }
+}

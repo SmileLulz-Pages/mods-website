@@ -6,7 +6,7 @@ const {
 const { join } = require('node:path');
 
 const {
-  ROOT,
+  OUTPUT_ROOT,
   modList,
   packList,
   abandonedList,
@@ -127,7 +127,7 @@ function generateBrowserData() {
 
   validateAllData();
 
-  const outputDirectory = join(ROOT, 'generated');
+  const outputDirectory = join(OUTPUT_ROOT, 'generated');
 
   mkdirSync(outputDirectory, { recursive: true });
 

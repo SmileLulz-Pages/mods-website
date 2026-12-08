@@ -1,8 +1,26 @@
-const { readFileSync, writeFileSync, existsSync, mkdirSync } = require('node:fs');
-const { join, resolve, sep } = require('node:path');
+const {
+  readFileSync,
+  writeFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  cpSync,
+  rmSync
+} = require('node:fs');
+
+const {
+  join,
+  resolve,
+  sep,
+  basename
+} = require('node:path');
 
 const {
   ROOT,
+  CONTENT_ROOT,
+  PAGES_CONTENT_ROOT,
+  STATIC_ROOT,
+  OUTPUT_ROOT,
   SITE_URL,
   modList,
   packList,
@@ -25,7 +43,40 @@ const { validateBuild } = require('./lib/validation');
 
 
 // PATHS
-function getEntryDirectory(link) {
+
+function copyDirectoryContents(source, destination) {
+  if (!existsSync(source)) {
+    return;
+  }
+
+  for (const entry of readdirSync(source, { withFileTypes: true })) {
+    const sourcePath = join(source, entry.name);
+    const destinationPath = join(destination, entry.name);
+
+    cpSync(sourcePath, destinationPath, { recursive: true, dereference: true });
+  }
+}
+
+function prepareOutput() {
+  console.log('\nPreparing deployment directory...');
+
+  if (!existsSync(STATIC_ROOT)) {
+    throw new Error(`Static directory not found: ${STATIC_ROOT}`);
+  }
+
+  rmSync(OUTPUT_ROOT, { recursive: true, force: true });
+  mkdirSync(OUTPUT_ROOT, { recursive: true });
+
+  copyDirectoryContents(STATIC_ROOT, OUTPUT_ROOT);
+  copyDirectoryContents(PAGES_CONTENT_ROOT, OUTPUT_ROOT);
+
+  console.log('[ok] Static assets copied.');
+  console.log('[ok] Manual pages copied.');
+  console.log('[ok] Deployment directory prepared.');
+}
+
+
+function getEntryPaths(link) {
   const route = String(link ?? '').trim();
 
   if (
@@ -39,18 +90,28 @@ function getEntryDirectory(link) {
 
   const parts = route.split('/').filter(Boolean);
 
-  if (parts.length < 2 || parts.some(part => part === '.' || part === '..')) {
+  if (
+    parts.length < 2 ||
+    parts.some(part => part === '.' || part === '..')
+  ) {
     throw new Error(`Unsafe mod/pack route: ${route}`);
   }
 
-  const root = resolve(ROOT);
-  const outputDirectory = resolve(root, ...parts);
+  function resolveInside(base, label) {
+    const root = resolve(base);
+    const target = resolve(root, ...parts);
 
-  if (!outputDirectory.startsWith(root + sep)) {
-    throw new Error(`Output directory escapes project root: ${route}`);
+    if (!target.startsWith(root + sep)) {
+      throw new Error(`${label} path escapes root: ${route}`);
+    }
+
+    return target;
   }
 
-  return outputDirectory;
+  return {
+    sourceDirectory: resolveInside(CONTENT_ROOT, 'Content'),
+    outputDirectory: resolveInside(OUTPUT_ROOT, 'Output')
+  };
 }
 
 
@@ -65,9 +126,9 @@ async function buildEntryPages(entries, { label, isPack = false }) {
       throw new Error(`Invalid entry: ${JSON.stringify(entry)}`);
     }
 
-    const outputDirectory = getEntryDirectory(entry.link);
+    const { sourceDirectory, outputDirectory } = getEntryPaths(entry.link);
 
-    const readmePath = join(outputDirectory, 'README.md');
+    const readmePath = join(sourceDirectory, 'README.md');
     const htmlPath = join(outputDirectory, 'index.html');
 
     const markdown = existsSync(readmePath)
@@ -146,24 +207,38 @@ ${uniqueUrls.map(item => `  <url>
 </urlset>
 `;
 
-  writeFileSync(join(ROOT, 'sitemap.xml'), xml, 'utf8');
+  writeFileSync(join(OUTPUT_ROOT, 'sitemap.xml'), xml, 'utf8');
 
   console.log(`[ok] sitemap.xml (${uniqueUrls.length} URLs)`);
 }
 
 
 // MAIN BUILD
+
 async function main() {
   console.log('Initializing build system...');
+
+  prepareOutput();
 
   await initHighlighter();
 
   console.log('\nBuilding basic pages...');
   buildBasics();
 
-  await buildEntryPages(modList, { label: 'Mods', isPack: false });
-  await buildEntryPages(packList, { label: 'Resource packs', isPack: true });
-  await buildEntryPages(abandonedList, { label: 'Abandoned mods', isPack: false });
+  await buildEntryPages(modList, {
+    label: 'Mods',
+    isPack: false
+  });
+
+  await buildEntryPages(packList, {
+    label: 'Resource packs',
+    isPack: true
+  });
+
+  await buildEntryPages(abandonedList, {
+    label: 'Abandoned mods',
+    isPack: false
+  });
 
   console.log('\nBuilding wikis...');
   await buildAllWikis();
@@ -175,11 +250,12 @@ async function main() {
   generateSitemap();
 
   console.log('\nValidating website...');
-  validateBuild({ wikiUrls: collectWikiUrls() });
+  validateBuild({
+    wikiUrls: collectWikiUrls()
+  });
 
   console.log('\nWebsite build completed.');
 }
-
 
 main().catch(error => {
   console.error('\nBuild failed:');

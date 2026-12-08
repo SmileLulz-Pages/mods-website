@@ -1,14 +1,32 @@
-const { writeFileSync, existsSync, mkdirSync } = require('node:fs');
-const { join } = require('node:path');
+
+const fs = require('node:fs');
+const path = require('node:path');
 
 const {
-  ROOT,
+  CONTENT_ROOT,
   modList,
   packList
 } = require('./config');
 
-const { renderModPage } = require('./templates/mod-page');
+function getContentDirectory(route) {
+  if (
+    typeof route !== 'string' ||
+    !/^\/(?:mods|packs)\/[a-z0-9-]+\/$/.test(route)
+  ) {
+    throw new Error(`Invalid content route: ${route}`);
+  }
 
+  const parts = route.split('/').filter(Boolean);
+
+  const root = path.resolve(CONTENT_ROOT);
+  const directory = path.resolve(root, ...parts);
+
+  if (!directory.startsWith(root + path.sep)) {
+    throw new Error(`Unsafe content route: ${route}`);
+  }
+
+  return directory;
+}
 
 function main() {
   const slug = process.argv[2];
@@ -20,12 +38,15 @@ function main() {
     return;
   }
 
+  const modEntry = modList.find(
+    item => item.link === `/mods/${slug}/`
+  );
 
-  const modEntry = modList.find((item) => item.link === `/mods/${slug}/`);
-  const packEntry = packList.find((item) => item.link === `/packs/${slug}/`);
+  const packEntry = packList.find(
+    item => item.link === `/packs/${slug}/`
+  );
 
   const entry = modEntry || packEntry;
-  const isPack = Boolean(packEntry);
 
   if (!entry) {
     console.error(`No entry found for slug: ${slug}`);
@@ -34,32 +55,33 @@ function main() {
     return;
   }
 
+  const outputDirectory = getContentDirectory(entry.link);
 
-  const relativePath = entry.link.replace(/^\/+/, '').replace(/\/+$/, '');
-  const outDir = join(ROOT, relativePath);
-
-  if (existsSync(outDir)) {
-    console.error(`Folder already exists: ${outDir}`);
+  if (fs.existsSync(outputDirectory)) {
+    console.error(`Content directory already exists: ${outputDirectory}`);
     process.exitCode = 1;
     return;
   }
 
+  fs.mkdirSync(outputDirectory, {
+    recursive: true
+  });
 
-  const html = renderModPage({ entry, isPack });
-
-  mkdirSync(outDir, { recursive: true });
-
-  writeFileSync(join(outDir, 'index.html'), html, 'utf8');
-  writeFileSync(join(outDir, 'README.md'), '', { encoding: 'utf8', flag: 'wx' });
+  fs.writeFileSync(
+    path.join(outputDirectory, 'README.md'),
+    '',
+    {
+      encoding: 'utf8',
+      flag: 'wx'
+    }
+  );
 
   console.log(`[ok] Created ${entry.link}`);
-  console.log('     - index.html');
-  console.log('     - README.md (empty)');
+  console.log('[ok] Created content README.md');
 
   console.log('\nNext:');
-  console.log(`1. Write the description in ${entry.link}README.md`);
+  console.log(`1. Write the description in content/${entry.link}README.md`);
   console.log('2. Run: npm run build');
 }
-
 
 main();

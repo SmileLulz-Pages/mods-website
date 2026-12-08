@@ -3,6 +3,8 @@ const path = require('node:path');
 
 const {
   ROOT,
+  CONTENT_ROOT,
+  OUTPUT_ROOT,
   SITE_URL,
   modList,
   packList,
@@ -68,7 +70,7 @@ function walkFiles(directory, extensions) {
 }
 
 function isInsideRoot(file) {
-  const relative = path.relative(ROOT, file);
+  const relative = path.relative(OUTPUT_ROOT, file);
 
   return (
     relative !== '..' &&
@@ -89,7 +91,7 @@ function safeDecode(value) {
 // ROUTE RESOLUTION
 
 function fileToRoute(file) {
-  let relative = path.relative(ROOT, file).split(path.sep).join('/');
+  let relative = path.relative(OUTPUT_ROOT, file).split(path.sep).join('/');
 
   if (relative === 'index.html') {
     return '/';
@@ -128,7 +130,7 @@ function resolvePublishedFile(reference, baseFile = null) {
   }
 
   const pathname = safeDecode(url.pathname);
-  const candidate = path.resolve(ROOT, `.${pathname}`);
+  const candidate = path.resolve(OUTPUT_ROOT, `.${pathname}`);
 
   if (!isInsideRoot(candidate)) {
     return null;
@@ -194,8 +196,11 @@ function validateEntryFiles(report, entries, label) {
       continue;
     }
 
-    const pageDirectory = path.dirname(pageFile);
-    const readmePath = path.join(pageDirectory, 'README.md');
+    const routeParts = entry.link
+      .split('/')
+      .filter(Boolean);
+
+    const readmePath = path.join(CONTENT_ROOT, ...routeParts, 'README.md');
 
     if (!fs.existsSync(readmePath)) {
       report.error(`${label}: missing README.md: ${entry.link}`);
@@ -245,7 +250,7 @@ function validateData(report) {
     'generated/abandoned-mods.js',
     'generated/latest-mods.js'
   ]) {
-    const fullPath = path.join(ROOT, file);
+    const fullPath = path.join(OUTPUT_ROOT, file);
 
     if (!fs.existsSync(fullPath)) {
       report.error(`Missing browser data file: ${file}`);
@@ -313,7 +318,7 @@ function validateHtmlMetadata(report, htmlFiles) {
   const canonicalOwners = new Map();
 
   for (const file of htmlFiles) {
-    const relative = path.relative(ROOT, file);
+    const relative = path.relative(OUTPUT_ROOT, file);
     const route = fileToRoute(file);
 
     const html = fs.readFileSync(file, 'utf8');
@@ -411,7 +416,7 @@ function validateHtmlReferences(report, htmlFiles) {
   let checked = 0;
 
   for (const file of htmlFiles) {
-    const relative = path.relative(ROOT, file);
+    const relative = path.relative(OUTPUT_ROOT, file);
     const html = fs.readFileSync(file, 'utf8');
 
     const references = [
@@ -447,7 +452,7 @@ function validateCssReferences(report, cssFiles) {
   let checked = 0;
 
   for (const file of cssFiles) {
-    const relative = path.relative(ROOT, file);
+    const relative = path.relative(OUTPUT_ROOT, file);
     const css = fs.readFileSync(file, 'utf8');
 
     const references = [];
@@ -540,7 +545,7 @@ function decodeXml(value) {
 function validateSitemap(report, wikiUrls) {
   console.log('\nChecking sitemap...');
 
-  const sitemapPath = path.join(ROOT, 'sitemap.xml');
+  const sitemapPath = path.join(OUTPUT_ROOT, 'sitemap.xml');
 
   if (!fs.existsSync(sitemapPath)) {
     report.error('Missing sitemap.xml');
@@ -618,9 +623,9 @@ function validateBuild({ wikiUrls = [] } = {}) {
 
   validateData(report);
 
-  const htmlFiles = walkFiles(ROOT, ['.html'])
+  const htmlFiles = walkFiles(OUTPUT_ROOT, ['.html'])
     .filter(file => !isGoogleVerificationFile(file));
-  const cssFiles = walkFiles(ROOT, ['.css']);
+  const cssFiles = walkFiles(OUTPUT_ROOT, ['.css']);
 
   validateHtmlMetadata(report, htmlFiles);
   validateHtmlReferences(report, htmlFiles);

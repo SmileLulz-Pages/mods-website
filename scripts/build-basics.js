@@ -8,7 +8,7 @@ const {
   dirname
 } = require('node:path');
 
-const { ROOT } = require('./config');
+const { OUTPUT_ROOT } = require('./config');
 
 const {
   renderHomePage,
@@ -50,7 +50,7 @@ function buildBasics() {
   console.log('\nBuilding basic pages...');
 
   for (const page of BASIC_PAGES) {
-    const outputPath = join(ROOT, page.file);
+    const outputPath = join(OUTPUT_ROOT, page.file);
 
     mkdirSync(dirname(outputPath), { recursive: true });
 

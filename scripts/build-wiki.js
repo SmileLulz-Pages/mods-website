@@ -3,7 +3,8 @@ const { join } = require('node:path');
 const { marked } = require('marked');
 
 const {
-  ROOT,
+  CONTENT_ROOT,
+  OUTPUT_ROOT,
   ALL_ITEM_LISTS
 } = require('./config');
 
@@ -37,7 +38,7 @@ function wikiItemUrl(item, pagePath) {
 }
 
 function wikiDirFor(item) {
-  return join(ROOT, item.wiki.replace(/^\//, '').replace(/\/$/, ''));
+  return join(CONTENT_ROOT, item.wiki.replace(/^\/+/, '').replace(/\/+$/, ''));
 }
 
 function loadWikiNav(item) {
@@ -67,6 +68,7 @@ function renderWikiSidebar(items, item, currentPath) {
 
 async function buildWiki(item) {
   const wikiRoot = wikiDirFor(item);
+  const wikiOutputRoot = join(OUTPUT_ROOT, item.wiki.replace(/^\/+/, '').replace(/\/+$/, ''));
   const nav = loadWikiNav(item);
 
   if (!nav) {
@@ -99,7 +101,7 @@ async function buildWiki(item) {
     const sidebarHtml = renderWikiSidebar(nav, item, page.path);
     const html = renderWikiPage({ item, page, sidebarHtml, content: rendered });
 
-    const outDir = page.path === '' ? wikiRoot : join(wikiRoot, page.path);
+    const outDir = page.path === '' ? wikiOutputRoot : join(wikiOutputRoot, page.path);
     mkdirSync(outDir, { recursive: true });
     writeFileSync(join(outDir, 'index.html'), html);
 
