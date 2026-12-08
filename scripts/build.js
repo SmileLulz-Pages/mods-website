@@ -20,6 +20,7 @@ const { buildBasics } = require('./build-basics.js');
 const { renderMarkdown } = require('./lib/markdown');
 const { escapeHtml } = require('./lib/html');
 const { renderModPage } = require('./templates/mod-page');
+const { generateBrowserData } = require('./lib/browser-data');
 
 
 // PATHS
@@ -166,12 +167,13 @@ async function main() {
   console.log('\nBuilding wikis...');
   await buildAllWikis();
 
+  console.log('\nGenerating browser data...');
+  generateBrowserData();
+
   console.log('\nGenerating sitemap...');
   generateSitemap();
 
-  console.log('\n================================');
-  console.log('Website build completed.');
-  console.log('================================');
+  console.log('\nWebsite build completed.');
 }
 
 

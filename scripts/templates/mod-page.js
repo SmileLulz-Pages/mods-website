@@ -1,7 +1,9 @@
 const {
   SITE_URL,
   SITE_NAME,
-  DEFAULT_OG
+  DEFAULT_OG,
+  CONTACTS,
+  EXTERNAL_LINKS
 } = require('../config');
 
 const {
@@ -102,7 +104,7 @@ function renderModPage({ entry, isPack = false, descriptionHtml = '' }) {
 
   // Description action buttons
   const descriptionActions = [
-    renderLink('https://fluxer.gg/sbucB7eP', 'Fluxer', 'mod-desc-action'),
+    renderLink(EXTERNAL_LINKS.fluxer, 'Fluxer', 'mod-desc-action'),
     renderLink(entry.wiki, 'Wiki', 'mod-desc-action'),
     renderLink(entry.source, 'Source', 'mod-desc-action'),
     '<button id="donate-btn" class="mod-desc-action" type="button">Support Me</button>'
@@ -141,16 +143,15 @@ ${renderSiteHeader()}
   <div id="donate-popup" role="dialog" aria-modal="true" aria-labelledby="donate-title">
     <h2 id="donate-title">Support The Developer</h2>
     <div class="donate-buttons">
-      <a href="https://buymeacoffee.com/smilelulz" target="_blank" rel="noopener noreferrer" class="donate-option">Buy Me A Coffee</a>
-      <a href="https://ko-fi.com/smilelulz" target="_blank" rel="noopener noreferrer" class="donate-option">Ko-fi</a>
+      <a href="${escapeHtml(EXTERNAL_LINKS.koFi)}" target="_blank" rel="noopener noreferrer" class="donate-option">Ko-fi</a>
+      <a href="${escapeHtml(EXTERNAL_LINKS.buyMeACoffee)}" target="_blank" rel="noopener noreferrer" class="donate-option">Buy Me A Coffee</a>
     </div>
     <button id="close-donate" class="close-donate-btn" type="button">Close</button>
   </div>
 </div>
 
 ${renderSiteFooter({
-  contactLabel: 'Fluxer',
-  contactUrl: 'https://fluxer.gg/sbucB7eP'
+  contact: CONTACTS.mod
 })}`;
 
   return renderSitePage({

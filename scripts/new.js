@@ -29,7 +29,7 @@ function main() {
 
   if (!entry) {
     console.error(`No entry found for slug: ${slug}`);
-    console.error('Check mods-list.js and packs-list.js.');
+    console.error('Check data/mods.js and data/packs.js.');
     process.exitCode = 1;
     return;
   }

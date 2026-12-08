@@ -1,7 +1,8 @@
 const {
   SITE_URL,
   SITE_NAME,
-  DEFAULT_OG
+  DEFAULT_OG,
+  CONTACTS
 } = require('../config');
 
 const { escapeHtml } = require('../lib/html');
@@ -68,8 +69,7 @@ ${content}
 </main>
 
 ${renderSiteFooter({
-  contactLabel: 'Discord',
-  contactUrl: 'https://discord.gg/mtkBdGGRjU'
+  contact: CONTACTS.wiki
 })}`;
 
   return renderSitePage({

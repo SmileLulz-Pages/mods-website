@@ -1,9 +1,10 @@
 const {
   SITE_URL,
   SITE_NAME,
+  DEFAULT_OG,
+  CONTACTS,
   START_YEAR,
-  LICENSE_TEXT,
-  DEFAULT_OG
+  LICENSE_TEXT
 } = require('../config');
 
 const {
@@ -67,8 +68,7 @@ function renderSiteHeader({
 }
 
 function renderSiteFooter({
-  contactLabel = 'Fluxer',
-  contactUrl = 'https://fluxer.gg/sbucB7eP'
+  contact = CONTACTS.general
 } = {}) {
   const currentYear = new Date().getFullYear();
 
@@ -77,7 +77,7 @@ function renderSiteFooter({
     : `${START_YEAR}`;
 
   return `<footer>
-  <p>Contact: <a href="${escapeHtml(contactUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(contactLabel)}</a></p>
+  <p>Contact: <a href="${escapeHtml(contact.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(contact.label)}</a></p>
   <p class="copyright">© ${yearText} SmileLulz. ${escapeHtml(LICENSE_TEXT)}</p>
 </footer>`;
 }

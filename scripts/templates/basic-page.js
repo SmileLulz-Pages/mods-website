@@ -1,7 +1,9 @@
 const {
   SITE_URL,
   SITE_NAME,
-  DEFAULT_OG
+  DEFAULT_OG,
+  CONTACTS,
+  EXTERNAL_LINKS
 } = require('../config');
 
 const { escapeHtml } = require('../lib/html');
@@ -69,8 +71,7 @@ function createBasicHead({ title, description, canonical, stylesheets, jsonLd })
 // SHARED FOOTER
 function renderBasicFooter() {
   return renderSiteFooter({
-    contactLabel: 'Fluxer',
-    contactUrl: 'https://fluxer.gg/sbucB7eP'
+    contact: CONTACTS.general
   });
 }
 
@@ -182,13 +183,8 @@ ${renderSiteHeader({
   <h2>Profiles</h2>
 
   <div class="modding-buttons">
-    <a href="https://www.curseforge.com/members/smilelulz/projects"
-       target="_blank" rel="noopener noreferrer"
-       class="modding-btn">CurseForge</a>
-
-    <a href="https://modrinth.com/user/SmileLulz"
-       target="_blank" rel="noopener noreferrer"
-       class="modding-btn">Modrinth</a>
+    <a href="${escapeHtml(EXTERNAL_LINKS.curseforgeProfile)}" target="_blank" rel="noopener noreferrer" class="modding-btn">CurseForge</a>
+    <a href="${escapeHtml(EXTERNAL_LINKS.modrinthProfile)}" target="_blank" rel="noopener noreferrer" class="modding-btn">Modrinth</a>
   </div>
 </section>
 
@@ -208,13 +204,8 @@ ${renderBasicFooter()}
     <h2 id="donate-title">Support The Developer</h2>
 
     <div class="donate-buttons">
-      <a href="https://buymeacoffee.com/smilelulz"
-         target="_blank" rel="noopener noreferrer"
-         class="donate-option">Buy Me A Coffee</a>
-
-      <a href="https://ko-fi.com/smilelulz"
-         target="_blank" rel="noopener noreferrer"
-         class="donate-option">Ko-fi</a>
+      <a href="${escapeHtml(EXTERNAL_LINKS.koFi)}" target="_blank" rel="noopener noreferrer" class="donate-option">Ko-fi</a>
+      <a href="${escapeHtml(EXTERNAL_LINKS.buyMeACoffee)}" target="_blank" rel="noopener noreferrer" class="donate-option">Buy Me A Coffee</a>
     </div>
 
     <button id="close-donate"
@@ -229,7 +220,7 @@ ${renderBasicFooter()}
 
     scripts: [
       '/cards.js',
-      '/latestMods.js',
+      '/generated/latest-mods.js',
       '/donate.js'
     ]
   });
@@ -261,7 +252,7 @@ function renderModsPage() {
 
     scripts: [
       '/cards.js',
-      '/mods/mods-list.js'
+      '/generated/mods.js'
     ]
   });
 }
@@ -281,7 +272,7 @@ function renderPacksPage() {
 
     scripts: [
       '/cards.js',
-      '/packs/packs-list.js'
+      '/generated/packs.js'
     ]
   });
 }
@@ -302,7 +293,7 @@ function renderAbandonedModsPage() {
 
     scripts: [
       '/cards.js',
-      '/mods/abandoned/abandoned-mods-list.js'
+      '/generated/abandoned-mods.js'
     ]
   });
 }

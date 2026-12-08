@@ -1,29 +1,29 @@
 const path = require('node:path');
 
-// Project root (one level above scripts/)
+// PROJECT ROOT
 const ROOT = path.resolve(__dirname, '..');
 
-// Website configuration
-const SITE_URL = 'https://mods.smilelulz.com';
-const SITE_NAME = "SmileLulz' Mods";
 
-const START_YEAR = 2025;
-const LICENSE_TEXT = 'Licensed under PolyForm Noncommercial 1.0.0';
+// WEBSITE CONFIGURATION
 
-const DEFAULT_OG = '/images/og/default-og.jpg';
+const SITE = require('../data/site');
 
-// Website data
-const modList = require(
-  path.join(ROOT, 'mods', 'mods-list.js')
-);
+const SITE_URL = SITE.url;
+const SITE_NAME = SITE.name;
+const START_YEAR = SITE.startYear;
+const LICENSE_TEXT = SITE.licenseText;
+const DEFAULT_OG = SITE.defaultOg;
 
-const packList = require(
-  path.join(ROOT, 'packs', 'packs-list.js')
-);
+const CONTACTS = SITE.contacts;
+const EXTERNAL_LINKS = SITE.externalLinks;
+const LATEST_MOD_LINKS = SITE.latestModLinks;
 
-const abandonedList = require(
-  path.join(ROOT, 'mods', 'abandoned', 'abandoned-mods-list.js')
-);
+
+// WEBSITE DATA
+
+const modList = require('../data/mods');
+const packList = require('../data/packs');
+const abandonedList = require('../data/abandoned-mods');
 
 const ALL_ITEM_LISTS = [
   modList,
@@ -31,13 +31,22 @@ const ALL_ITEM_LISTS = [
   abandonedList
 ];
 
+
+// EXPORTS
 module.exports = {
   ROOT,
+
+  SITE,
   SITE_URL,
   SITE_NAME,
   START_YEAR,
   LICENSE_TEXT,
   DEFAULT_OG,
+
+  CONTACTS,
+  EXTERNAL_LINKS,
+  LATEST_MOD_LINKS,
+
   modList,
   packList,
   abandonedList,
