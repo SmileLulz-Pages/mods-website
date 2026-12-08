@@ -1,4 +1,4 @@
-# Example Project
+# **Example Project**
 
 This is a small example project guide, showing only how to use the API in your classes.
 

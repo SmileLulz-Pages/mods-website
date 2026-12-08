@@ -1,4 +1,4 @@
-# Custom Switches and Speakers
+# **Custom Switches and Speakers**
 
 The normal registration methods are enough for most variants.
 

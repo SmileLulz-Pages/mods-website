@@ -21,10 +21,11 @@ npm install marked-shiki shiki
 npm run new <new-mod-or-pack-slug>
 ```
 
-**Build:**
+**Build & validate:**
 
 ```bash
 npm run build
+npm run check
 ```
 
 ---

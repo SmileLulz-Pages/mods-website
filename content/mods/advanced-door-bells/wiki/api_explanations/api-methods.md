@@ -1,4 +1,4 @@
-# API Methods
+# **API Methods**
 
 The public API currently provides these registration methods:
 

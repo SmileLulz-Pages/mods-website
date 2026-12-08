@@ -1,4 +1,4 @@
-# Registering the Block Item
+# **Registering the Block Item**
 
 The API includes a helper for registering a block item:
 

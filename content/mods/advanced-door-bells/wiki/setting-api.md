@@ -1,6 +1,6 @@
-# Setting up the API
+# **Setting up the API**
 
-The primary way to add the **Advanced Door Bells API** as a dependency in your addon project is to add the Modrinth's maven repository.
+## Adding the dependency
 
 In `build.gradle`:
 
@@ -10,12 +10,11 @@ repositories {
     exclusiveContent {
         forRepository {
             maven {
-                name = "Modrinth"
-                url = "https://api.modrinth.com/maven"
+                url "https://cursemaven.com"
             }
         }
         filter {
-            includeGroup "maven.modrinth"
+            includeGroup "curse.maven"
         }
     }
 }
@@ -24,18 +23,24 @@ repositories {
 ```gradle
 dependencies {
 	// ...
-    implementation "maven.modrinth:p2WB9yO9:<version-id>"
+    implementation "curse.maven:advanced-door-bells-1042309:<version-id>"
 }
 ```
 
-Replace the `<version-id>` with the appropriate version id for your project.
+You can find the version ID in each version page on Curseforge.
 
-Your `fabric.mod.json` should also declare Advanced Door Bells as a dependency:
+> Example: For Advanced Door Bells `1.3+26.3`, you can find the version ID here: https://www.curseforge.com/minecraft/mc-mods/advanced-door-bells/files/10138079
+
+Then replace the `<version-id>` with your preferred version id for your project.
+
+## Declare Advanced Door Bells as a dependency
+
+Your `fabric.mod.json` must declare SSCL as a dependency:
 
 ```json
 "depends": {
 	// ...
-	"advanced-door-bells": "1.2"
+	"advanced-door-bells": ">=1.3+26.3"
 }
 ```
 

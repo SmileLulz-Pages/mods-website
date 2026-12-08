@@ -1,4 +1,4 @@
-# Blockstates
+# **Blockstates**
 
 Your addon is responsible for its own blockstates.
 

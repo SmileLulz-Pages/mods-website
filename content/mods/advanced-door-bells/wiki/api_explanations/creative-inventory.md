@@ -1,4 +1,4 @@
-# Creative Inventory
+# **Creative Inventory**
 
 Creative tab placement is controlled by the addon.
 

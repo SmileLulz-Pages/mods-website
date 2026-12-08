@@ -51,7 +51,7 @@ module.exports = [
   {
     title: 'RPG Health System',
     description: 'RPG-like health and healing features.',
-    img: '/images/icons/rpg-ho.png',
+    img: '/images/icons/rpg-hs.png',
     curseforge: 'https://www.curseforge.com/minecraft/mc-mods/rpg-health-system',
     modrinth: '#',
     link: '/mods/rpg-health-system/'

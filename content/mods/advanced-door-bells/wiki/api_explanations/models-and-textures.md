@@ -1,4 +1,4 @@
-# Models and Textures
+# **Models and Textures**
 
 There are two ways to make the block look.
 

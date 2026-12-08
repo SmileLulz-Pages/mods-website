@@ -6,6 +6,17 @@
 
 window.renderModCards([
   {
+    "title": "Advanced Door Bells",
+    "description": "🔔 Wireless modern door bells, Yay!",
+    "img": "/images/icons/advanced-door-bells.png",
+    "img_og": "/images/og/advanced-door-bells-og.jpg",
+    "source": "https://codeberg.org/SmileLulz-Mods/Advanced-Door-Bells",
+    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/advanced-door-bells",
+    "modrinth": "https://modrinth.com/mod/advanced-door-bells",
+    "wiki": "/mods/advanced-door-bells/wiki/",
+    "link": "/mods/advanced-door-bells/"
+  },
+  {
     "title": "Keepshot",
     "description": "📸 Turn your Spyglass into a Camera!",
     "img": "/images/icons/keepshot.png",
@@ -25,15 +36,5 @@ window.renderModCards([
     "modrinth": "/coming-soon/",
     "wiki": "/mods/ssgl/wiki/",
     "link": "/mods/ssgl/"
-  },
-  {
-    "title": "Smile's XP Storage",
-    "description": "💾 Store your XP in any Item you want!",
-    "img": "/images/icons/xp-storage.png",
-    "img_og": "/images/og/xp-storage-og.jpg",
-    "source": "https://codeberg.org/SmileLulz-Mods/Smiles-XP-Storage",
-    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/smiles-xp-storage",
-    "modrinth": "https://modrinth.com/mod/smiles-xp-storage",
-    "link": "/mods/smiles-xp-storage/"
   }
 ]);

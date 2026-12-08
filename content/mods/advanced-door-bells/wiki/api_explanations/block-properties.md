@@ -1,4 +1,4 @@
-# Block Properties
+# **Block Properties**
 
 The addon has full control over the block's normal Minecraft properties.
 

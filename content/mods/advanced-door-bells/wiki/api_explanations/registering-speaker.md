@@ -1,4 +1,4 @@
-# Registering a Speaker
+# **Registering a Speaker**
 
 For a normal speaker variant, use:
 

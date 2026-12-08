@@ -1,4 +1,4 @@
-# Registering a Switch
+# **Registering a Switch**
 
 For a normal switch variant, use:
 

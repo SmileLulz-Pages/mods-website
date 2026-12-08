@@ -1,6 +1,6 @@
-This wiki is for addon developers, not for the users.
+This wiki is for addon developers, not for the players.
 
-# Advanced Door Bells: API Documentation
+# **Advanced Door Bells: API Documentation**
 
 The **Advanced Door Bells API** is made for addons that want to add their own doorbell blocks without rebuilding the whole doorbell system.
 
@@ -24,5 +24,6 @@ Your addon does not need to implement these systems itself.
 
 ## Example Projects
 
-- [Oak Door Bell Switch](https://codeberg.org/SmileLulz-Mods/ADB-Addon-Example-1) (simple addon example)
-- [Spruce Door Bell Speaker](https://codeberg.org/SmileLulz-Mods/ADB-Addon-Example-2) (custom block addon example)
+You can find the example projects within Advanced Door Bells' [source code](https://codeberg.org/SmileLulz-Mods/Advanced-Door-Bells).
+
+Or there are also two outdated projects available if you prefer: [Oak Door Bell Switch (simple addon example)](https://codeberg.org/SmileLulz-Mods/ADB-Addon-Example-1), [Spruce Door Bell Speaker (custom block addon example)](https://codeberg.org/SmileLulz-Mods/ADB-Addon-Example-2)
