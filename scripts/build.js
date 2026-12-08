@@ -21,6 +21,7 @@ const { renderMarkdown } = require('./lib/markdown');
 const { escapeHtml } = require('./lib/html');
 const { renderModPage } = require('./templates/mod-page');
 const { generateBrowserData } = require('./lib/browser-data');
+const { validateBuild } = require('./lib/validation');
 
 
 // PATHS
@@ -172,6 +173,9 @@ async function main() {
 
   console.log('\nGenerating sitemap...');
   generateSitemap();
+
+  console.log('\nValidating website...');
+  validateBuild({ wikiUrls: collectWikiUrls() });
 
   console.log('\nWebsite build completed.');
 }

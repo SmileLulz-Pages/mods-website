@@ -1,4 +1,4 @@
-![Banner](/images/campfire_regen_banner.png)
+![Banner](/images/banner/campfire-regen.png)
 
 # ⛔ Discontinued
 

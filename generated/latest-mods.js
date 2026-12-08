@@ -19,7 +19,7 @@ window.renderModCards([
     "title": "SSGL",
     "description": "📚 A simple GUI library for my mods",
     "img": "/images/icons/ssgl.png",
-    "img_og": "/images/og/ssgl-og.jpg",
+    "img_og": "/images/og/ssgl.jpg",
     "source": "https://codeberg.org/SmileLulz-Mods/SSGL",
     "curseforge": "https://www.curseforge.com/minecraft/mc-mods/ssgl",
     "modrinth": "/coming-soon/",

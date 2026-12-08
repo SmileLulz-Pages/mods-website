@@ -7,7 +7,8 @@
   },
   "scripts": {
     "build": "node scripts/build.js",
-    "new": "node scripts/new.js"
+    "new": "node scripts/new.js",
+    "check": "node scripts/check.js"
   },
   "devDependencies": {
     "marked": "^14.1.3",

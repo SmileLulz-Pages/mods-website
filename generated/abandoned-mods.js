@@ -8,7 +8,7 @@ window.renderModCards([
   {
     "title": "Campfire Regen C",
     "description": "Campfires now regenerate your health when you are near!",
-    "img": "/images/icons/campfire_regen_c.png",
+    "img": "/images/icons/campfire-regen.png",
     "curseforge": "https://www.curseforge.com/minecraft/mc-mods/campfire-regen-c",
     "modrinth": "https://modrinth.com/mod/campfire-regen-c",
     "link": "/mods/campfire-regen-c/"
@@ -57,7 +57,7 @@ window.renderModCards([
   {
     "title": "RPG Health System",
     "description": "RPG-like health and healing features.",
-    "img": "/images/icons/rpg_health_overhaul.png",
+    "img": "/images/icons/rpg-ho.png",
     "curseforge": "https://www.curseforge.com/minecraft/mc-mods/rpg-health-system",
     "modrinth": "#",
     "link": "/mods/rpg-health-system/"
