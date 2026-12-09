@@ -6,6 +6,17 @@
 
 window.renderModCards([
   {
+    "title": "SSCL",
+    "description": "📚 A simple toml config library for my mods",
+    "img": "/images/icons/sscl.png",
+    "img_og": "/images/og/sscl-og.jpg",
+    "source": "https://codeberg.org/SmileLulz-Mods/SSCL-Smiles-Simple-Config-Library",
+    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/sscl",
+    "modrinth": "/coming-soon/",
+    "wiki": "/mods/sscl/wiki/",
+    "link": "/mods/sscl/"
+  },
+  {
     "title": "Advanced Door Bells",
     "description": "🔔 Wireless modern door bells, Yay!",
     "img": "/images/icons/advanced-door-bells.png",
@@ -25,16 +36,5 @@ window.renderModCards([
     "curseforge": "https://www.curseforge.com/minecraft/mc-mods/keepshot",
     "modrinth": "/coming-soon/",
     "link": "/mods/keepshot/"
-  },
-  {
-    "title": "SSGL",
-    "description": "📚 A simple GUI library for my mods",
-    "img": "/images/icons/ssgl.png",
-    "img_og": "/images/og/ssgl.jpg",
-    "source": "https://codeberg.org/SmileLulz-Mods/SSGL",
-    "curseforge": "https://www.curseforge.com/minecraft/mc-mods/ssgl",
-    "modrinth": "/coming-soon/",
-    "wiki": "/mods/ssgl/wiki/",
-    "link": "/mods/ssgl/"
   }
 ]);

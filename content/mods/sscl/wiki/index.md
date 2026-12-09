@@ -14,6 +14,6 @@ A mod can use multiple independent config files, and SSCL provides optional Mod 
 
 ## Example Project
 
-Here's my [Simple TPP](https://codeberg.org/SmileLulz-Mods/Simple-TPP) mod project repository for example. It's a very simple mod, which doesn't use all the features of SSCL.
+Here's my [Simple TPP](https://codeberg.org/SmileLulz-Mods/Simple-TPP) mod project repository for example. It's a simple mod, which doesn't use all the features of SSCL.
 
 > Don't work on this project, this mod has officially been published. Use this only for learning.

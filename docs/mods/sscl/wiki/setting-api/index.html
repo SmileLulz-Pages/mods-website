@@ -108,30 +108,30 @@
 <h2>Adding the dependency</h2>
 <p>In <code>build.gradle</code>:</p>
 <pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span>repositories {</span></span>
-<span class="line"><span>	// ...</span></span>
-<span class="line"><span>    exclusiveContent {</span></span>
-<span class="line"><span>        forRepository {</span></span>
-<span class="line"><span>            maven {</span></span>
-<span class="line"><span>                url "https://cursemaven.com"</span></span>
-<span class="line"><span>            }</span></span>
-<span class="line"><span>        }</span></span>
-<span class="line"><span>        filter {</span></span>
-<span class="line"><span>            includeGroup "curse.maven"</span></span>
-<span class="line"><span>        }</span></span>
+<span class="line"><span>  // ...</span></span>
+<span class="line"><span>  exclusiveContent {</span></span>
+<span class="line"><span>    forRepository {</span></span>
+<span class="line"><span>      maven {</span></span>
+<span class="line"><span>        url "https://cursemaven.com"</span></span>
+<span class="line"><span>      }</span></span>
 <span class="line"><span>    }</span></span>
+<span class="line"><span>    filter {</span></span>
+<span class="line"><span>      includeGroup "curse.maven"</span></span>
+<span class="line"><span>    }</span></span>
+<span class="line"><span>  }</span></span>
 <span class="line"><span>}</span></span></code></pre>
 <pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span>dependencies {</span></span>
-<span class="line"><span>	// ...</span></span>
-<span class="line"><span>    implementation "curse.maven:sscl-1717796:&#x3C;version-id>"</span></span>
+<span class="line"><span>  // ...</span></span>
+<span class="line"><span>  implementation "curse.maven:sscl-1717796:&#x3C;version-id>"</span></span>
 <span class="line"><span>}</span></span></code></pre>
 <p>You can find the version ID in each version page on Curseforge.</p>
-<p>Example: For <code>SSCL 1.4+26.3</code>, you can find the version ID here: <a href="https://www.curseforge.com/minecraft/mc-mods/sscl/files/9210840">https://www.curseforge.com/minecraft/mc-mods/sscl/files/9210840</a></p>
+<p>Example: For SSCL <code>1.5+26.4</code>, you can find the version ID here: <a href="https://www.curseforge.com/minecraft/mc-mods/sscl/files/10164310">https://www.curseforge.com/minecraft/mc-mods/sscl/files/10164310</a></p>
 <p>Then replace the <code>&lt;version-id&gt;</code> with your preferred version id for your project.</p>
 <h2>Declare SSGL as a dependency</h2>
 <p>Your <code>fabric.mod.json</code> must declare SSCL as a dependency:</p>
 <pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#A6D189">"depends"</span><span style="color:#C6D0F5">: </span><span style="color:#949CBB">{</span></span>
 <span class="line"><span style="color:#949CBB;font-style:italic">	// ...</span></span>
-<span class="line"><span style="color:#949CBB">	"</span><span style="color:#8CAAEE">sscl</span><span style="color:#949CBB">"</span><span style="color:#949CBB">:</span><span style="color:#A6D189"> ">=1.4+26.3"</span></span>
+<span class="line"><span style="color:#949CBB">	"</span><span style="color:#8CAAEE">sscl</span><span style="color:#949CBB">"</span><span style="color:#949CBB">:</span><span style="color:#A6D189"> ">=1.5+26.4"</span></span>
 <span class="line"><span style="color:#949CBB">}</span></span></code></pre>
 <p>Then you can import <code>smilenotalive.sscl.SSCL</code> in your classes.</p>
 

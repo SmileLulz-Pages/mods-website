@@ -6,8 +6,6 @@
 
 This is a simple toml config library I built specifically for my needs of my mods. Feel free to use it for your mods too!
 
-> Currently maintaining for `26.1.x`, `26.2` and `26.3` (Fabric)
-
 ## Features
 
 - TOML config files only
@@ -29,14 +27,15 @@ This is a simple toml config library I built specifically for my needs of my mod
 - Automatic range comments for numeric values
 - Mod Menu support
 - Config UI with static category sections
+- Multiple config support, with tab views for each
 - Custom decimal display for double values
 - Sliders for bounded integer and double values
 
-**Check [Wiki](wiki/) for full documentation.**
+## Contact/Support
 
-## Latest Changes
+Join the **Fluxer server:** https://fluxer.gg/sbucB7eP
 
-**v1.4+X.X**
+## Info
 
-- Added support for `Component.translatable()` in `.tooltip()`
-- Fixed LICENSE embedding
+- Currently maintaining for `26.2` and `26.3`, `26.4` (Fabric)
+- This mod is required on **client** and **server**, both sides.
