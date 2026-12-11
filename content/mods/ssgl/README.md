@@ -6,8 +6,6 @@
 
 This is a simple GUI library I built specifically for my needs of my mods. Feel free to use it for your mods too!
 
-> Currently maintaining for `26.2` and `26.3` (Fabric)
-
 ## Features
 
 - Simple GUI creation and screen management
@@ -24,4 +22,13 @@ This is a simple GUI library I built specifically for my needs of my mods. Feel 
 - Shared values with change listeners
 - Automatic sizing for smaller screens
 
-**Read the API documentation here: [https://mods.smilelulz.com/mods/ssgl/wiki/](https://mods.smilelulz.com/mods/ssgl/wiki/)**
+**Read the API documentation here: [https://mods.smilelulz.com/mods/ssgl/wiki](https://mods.smilelulz.com/mods/ssgl/wiki)**
+
+## Contact/Support
+
+Join the **Fluxer server:** https://fluxer.gg/sbucB7eP
+
+## Info
+
+- Currently maintaining for `26.2`, `26.3`, `26.4` (Fabric).
+- This library is only required on **client**, but the mods depend on it may want it to be installed on **server** as well.

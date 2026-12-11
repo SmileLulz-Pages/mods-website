@@ -29,7 +29,7 @@ dependencies {
 
 You can find the version ID in each version page on Curseforge.
 
-Example: For `SSGL 1.0+26.3`, you can find the version ID here: [https://www.curseforge.com/minecraft/mc-mods/ssgl/files/9737330](https://www.curseforge.com/minecraft/mc-mods/ssgl/files/9737330)
+> Example: For SSGL `1.3+26.4`, you can find the version ID here: https://www.curseforge.com/minecraft/mc-mods/ssgl/files/10170024
 
 Then replace the `<version-id>` with your preferred version id for your project.
 
@@ -40,7 +40,7 @@ Your `fabric.mod.json` must declare SSGL as a dependency:
 ```json
 "depends": {
     // ...
-    "ssgl": ">=1.0+26.3"
+    "ssgl": ">=1.3+26.4"
 }
 ```
 

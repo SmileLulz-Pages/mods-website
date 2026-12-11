@@ -125,13 +125,15 @@
 <span class="line"><span>    implementation "curse.maven:ssgl-1821705:&#x3C;version-id>"</span></span>
 <span class="line"><span>}</span></span></code></pre>
 <p>You can find the version ID in each version page on Curseforge.</p>
-<p>Example: For <code>SSGL 1.0+26.3</code>, you can find the version ID here: <a href="https://www.curseforge.com/minecraft/mc-mods/ssgl/files/9737330">https://www.curseforge.com/minecraft/mc-mods/ssgl/files/9737330</a></p>
+<blockquote>
+<p>Example: For SSGL <code>1.3+26.4</code>, you can find the version ID here: <a href="https://www.curseforge.com/minecraft/mc-mods/ssgl/files/10170024">https://www.curseforge.com/minecraft/mc-mods/ssgl/files/10170024</a></p>
+</blockquote>
 <p>Then replace the <code>&lt;version-id&gt;</code> with your preferred version id for your project.</p>
 <h2>Declare SSGL as a dependency</h2>
 <p>Your <code>fabric.mod.json</code> must declare SSGL as a dependency:</p>
 <pre class="shiki catppuccin-frappe" style="background-color:#303446;color:#c6d0f5" tabindex="0"><code><span class="line"><span style="color:#A6D189">"depends"</span><span style="color:#C6D0F5">: </span><span style="color:#949CBB">{</span></span>
 <span class="line"><span style="color:#949CBB;font-style:italic">    // ...</span></span>
-<span class="line"><span style="color:#949CBB">    "</span><span style="color:#8CAAEE">ssgl</span><span style="color:#949CBB">"</span><span style="color:#949CBB">:</span><span style="color:#A6D189"> ">=1.0+26.3"</span></span>
+<span class="line"><span style="color:#949CBB">    "</span><span style="color:#8CAAEE">ssgl</span><span style="color:#949CBB">"</span><span style="color:#949CBB">:</span><span style="color:#A6D189"> ">=1.3+26.4"</span></span>
 <span class="line"><span style="color:#949CBB">}</span></span></code></pre>
 <p>Use the appropriate version constraints for your project and the SSGL release you support.</p>
 <p>SSGL does not require Fabric API. Your own mod can still use Fabric API independently.</p>

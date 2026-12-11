@@ -45,8 +45,8 @@ module.exports = {
   },
 
   latestModLinks: [
+    '/mods/ssgl/',
     '/mods/sscl/',
-    '/mods/advanced-door-bells/',
-    '/mods/keepshot/'
+    '/mods/advanced-door-bells/'
   ]
 };
